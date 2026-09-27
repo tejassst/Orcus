@@ -79,10 +79,16 @@ async def _broadcast(entry: dict) -> None:
         _clients.discard(ws)
 
 
+# Set = detection paused: camera/mic keep running but events aren't acted on.
+_paused = threading.Event()
+
+
 async def _gesture_consumer(queue: asyncio.Queue) -> None:
     """Drain gesture events (from the camera thread) → pipeline → broadcast."""
     while True:
         event = await queue.get()
+        if _paused.is_set():
+            continue
         try:
             await asyncio.to_thread(_get_voice_pipeline().handle, event)
             entry = dict(_latest)
@@ -203,6 +209,21 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 @app.get("/")
 async def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/pause")
+async def pause_status() -> dict:
+    return {"paused": _paused.is_set()}
+
+
+@app.post("/api/pause")
+async def pause_toggle() -> dict:
+    """Pause/resume acting on input (camera + mic keep running)."""
+    if _paused.is_set():
+        _paused.clear()
+    else:
+        _paused.set()
+    return {"paused": _paused.is_set()}
 
 
 @app.get("/camera")
@@ -589,7 +610,8 @@ async def _voice_command_consumer(queue: asyncio.Queue) -> None:
     while True:
         event = await queue.get()
         try:
-            await _handle_voice_event(event)
+            if not _paused.is_set():
+                await _handle_voice_event(event)
         except Exception as error:
             _set_runtime("voice", state="error", error=str(error))
         finally:
