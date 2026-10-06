@@ -137,16 +137,16 @@ def main() -> None:
         print("Swipe left/right to change workspace. Press q in the window to quit.\n")
         source = GestureInput()
     elif args.input == "voice":
-        from controller.inputs.voice import ScribeRecognizer, VoiceInput
+        from controller.inputs.voice import VoiceInput, WhisperRecognizer
 
-        print("Voice mode (ElevenLabs Scribe). Speak a command after pressing Enter.\n")
-        source = VoiceInput(ScribeRecognizer())
+        print("Voice mode (local Whisper STT). Speak a command after pressing Enter.\n")
+        source = VoiceInput(WhisperRecognizer())
     elif args.input == "always-on":
-        from controller.inputs.voice import AlwaysOnVoiceInput, ScribeRecognizer
+        from controller.inputs.voice import AlwaysOnVoiceInput, WhisperRecognizer
 
         print(f"Always-on voice mode. Say '{args.wake_word} <command>'. Press Ctrl+C to quit.\n")
         source = AlwaysOnVoiceInput(
-            ScribeRecognizer(),
+            WhisperRecognizer(),
             wake_phrases=(args.wake_word,),
             on_status=lambda message: print(f"   {message}", flush=True),
         )

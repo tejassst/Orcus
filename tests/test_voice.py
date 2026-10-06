@@ -2,13 +2,11 @@
 
 import io
 
-import pytest
 
 from controller.audit.log import AuditLog
 from controller.decision.rules import RuleBasedEngine
 from controller.inputs.voice import (
     AlwaysOnVoiceInput,
-    ScribeRecognizer,
     SpeechRecognizer,
     VoiceInput,
 )
@@ -58,27 +56,6 @@ def test_voice_flows_through_pipeline_to_execution():
     pipeline.handle(next(src.events()))
     assert ctrl.executed[0].action == "switch_workspace"
     assert ctrl.executed[0].parameters == {"workspace": 3}
-
-
-def test_scribe_recognizer_requires_api_key(monkeypatch):
-    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
-    with pytest.raises(RuntimeError, match="ELEVENLABS_API_KEY"):
-        ScribeRecognizer()
-
-
-def test_scribe_synthesize_uses_tts_client(monkeypatch):
-    recognizer = ScribeRecognizer(api_key="test")
-
-    class FakeTTS:
-        def convert(self, **kwargs):
-            assert kwargs["text"] == "Volume increased."
-            return [b"mp3", b"-audio"]
-
-    class FakeClient:
-        text_to_speech = FakeTTS()
-
-    recognizer._client = FakeClient()
-    assert recognizer.synthesize("Volume increased.") == b"mp3-audio"
 
 
 class ChunkRecognizer:

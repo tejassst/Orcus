@@ -270,10 +270,10 @@ async def setup_status() -> dict:
     config = load_config()
     return {
         "execution_enabled": os.environ.get("ORCUS_EXECUTE") == "1",
-        "voice_key_configured": bool(os.environ.get("ELEVENLABS_API_KEY")),
+        "voice_backend": "faster-whisper (local)",
         "camera_index": (config.get("gesture_settings") or {}).get("camera_index", 0),
         "gesture_settings": config.get("gesture_settings") or {},
-        "wake_word": os.environ.get("ORCUS_WAKE_WORD", "computer"),
+        "wake_word": os.environ.get("ORCUS_WAKE_WORD", "omega"),
         "confirmation_timeout_seconds": config.get("confirmation_timeout_seconds", 30),
         "gemini_configured": bool(os.environ.get("GEMINI_API_KEY")),
         "tts_enabled": os.environ.get("ORCUS_TTS", "1") != "0",
@@ -321,6 +321,8 @@ async def voice_speak(request: SpeakRequest):
     except Exception as error:
         _set_runtime("voice", state="error", error=f"TTS: {error}")
         return {"ok": False, "error": str(error)}
+    if not audio:  # local STT has no TTS -> frontend falls back to browser speech
+        return {"ok": False, "error": "server TTS unavailable; use browser speech"}
     from fastapi.responses import Response
 
     return Response(content=audio, media_type="audio/mpeg")
@@ -546,9 +548,9 @@ def _get_voice_pipeline() -> Pipeline:
 def _get_recognizer():
     global _recognizer
     if _recognizer is None:
-        from controller.inputs.voice import ScribeRecognizer
+        from controller.inputs.voice import WhisperRecognizer
 
-        _recognizer = ScribeRecognizer()
+        _recognizer = WhisperRecognizer()  # local STT, no API key
     return _recognizer
 
 

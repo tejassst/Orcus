@@ -1,12 +1,12 @@
-"""Voice input via ElevenLabs Scribe STT.
+"""Voice input via local STT (faster-whisper).
 
-Pipeline:  mic → short WAV recording → Scribe (speech-to-text) → VoiceEvent → Laya.
+Pipeline:  mic → short WAV recording → Whisper (local speech-to-text) → VoiceEvent → Laya.
 
 Per the OUTLINE, the speech layer only produces text — it never executes anything.
-SpeechRecognizer is a replaceable interface; ScribeRecognizer is the ElevenLabs
-implementation. Recording uses a system tool (arecord/ffmpeg) so there's no
-PortAudio/PyAudio system dependency. The elevenlabs import is lazy so this module
-loads without the SDK or an API key present (tests use a fake recognizer).
+SpeechRecognizer is a replaceable interface; WhisperRecognizer is the local
+implementation (no API key, no network). Recording uses a system tool
+(arecord/ffmpeg) so there's no PortAudio/PyAudio dependency. The faster-whisper
+import is lazy so this module loads without it (tests use a fake recognizer).
 """
 
 from __future__ import annotations
@@ -24,8 +24,6 @@ from collections.abc import Iterator
 
 from controller.decision.schemas import Event, VoiceEvent
 from controller.inputs.base import InputSource
-
-MODEL_ID = "scribe_v1"
 
 
 class SpeechRecognizer(ABC):
@@ -113,54 +111,42 @@ def _record_endpointed(max_seconds: float, *, frame_ms: int = 100, silence_ms: i
     return b"".join(frames)
 
 
-class ScribeRecognizer(SpeechRecognizer):
-    def __init__(self, api_key: str | None = None, record_seconds: float = 4.0,
-                 language_code: str = "en"):
-        self.api_key = api_key or os.environ.get("ELEVENLABS_API_KEY")
-        if not self.api_key:
-            raise RuntimeError("set ELEVENLABS_API_KEY (your promo credits) to use voice input")
+
+
+class WhisperRecognizer(SpeechRecognizer):
+    """Local STT via faster-whisper (CPU, int8). No API key, no network. Default
+    model base.en: accurate + fast on short command clips. Built-in VAD filter
+    drops silence/noise for cleaner transcripts."""
+
+    def __init__(self, model_name: str | None = None, record_seconds: float = 4.0):
+        self.model_name = model_name or os.environ.get("ORCUS_WHISPER_MODEL", "base.en")
         self.record_seconds = record_seconds
-        self.language_code = language_code
-        self._client = None
+        self._model = None
 
-    def _get_client(self):
-        if self._client is None:
-            from elevenlabs.client import ElevenLabs
+    def _get_model(self):
+        if self._model is None:
+            from faster_whisper import WhisperModel
 
-            self._client = ElevenLabs(api_key=self.api_key)
-        return self._client
+            self._model = WhisperModel(
+                self.model_name, device="cpu", compute_type="int8",
+                cpu_threads=int(os.environ.get("ORCUS_WHISPER_THREADS", "4")),
+            )
+        return self._model
 
     def transcribe(self, wav_path: str) -> str:
-        """Send an existing WAV to Scribe and return the text."""
-        with open(wav_path, "rb") as f:
-            result = self._get_client().speech_to_text.convert(
-                model_id=MODEL_ID, file=f, language_code=self.language_code,
-            )
-        return (getattr(result, "text", "") or "").strip()
+        segments, _ = self._get_model().transcribe(
+            wav_path, language="en", beam_size=1, vad_filter=True,
+        )
+        return " ".join(seg.text for seg in segments).strip()
 
     def warm(self) -> None:
-        """Instantiate the client ahead of time so the first real call doesn't
-        pay client/TLS setup. Best-effort."""
         try:
-            self._get_client()
+            self._get_model()
         except Exception:
             pass
 
     def synthesize(self, text: str, voice_id: str | None = None) -> bytes:
-        """Return ElevenLabs MP3 audio for optional spoken dashboard feedback."""
-        if not text.strip():
-            return b""
-        result = self._get_client().text_to_speech.convert(
-            voice_id=voice_id or os.environ.get(
-                "ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM"
-            ),
-            model_id=os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_multilingual_v2"),
-            output_format="mp3_44100_128",
-            text=text,
-        )
-        if isinstance(result, bytes):
-            return result
-        return b"".join(result)
+        return b""  # local STT only; dashboard uses the browser's speech synthesis
 
     def listen(self) -> str:
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=True) as tmp:
@@ -168,13 +154,10 @@ class ScribeRecognizer(SpeechRecognizer):
             return self.transcribe(tmp.name)
 
     def listen_chunk(self, seconds: float = 4.0) -> str:
-        """Endpointed always-on capture: record only the spoken utterance (stops
-        on trailing silence, up to `seconds` max), then transcribe. Faster than a
-        fixed window and skips silence uploads."""
         path = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
         try:
             pcm = _record_endpointed(seconds)
-            if pcm is None:  # no arecord -> fixed-window fallback
+            if pcm is None:
                 _record_wav(path, seconds)
                 if not _wav_has_audio(path):
                     return ""
