@@ -44,6 +44,20 @@ def test_go_to_workspace_defers_to_laya():
     assert WebCommandEngine(sites=SiteStore()).decide(VoiceEvent(text="go to workspace three")) is None
 
 
+def test_descriptor_resolves_to_site():
+    from controller.sites import SiteStore
+
+    i = WebCommandEngine(sites=SiteStore()).decide(VoiceEvent(text="go to the video site"))
+    assert i.action == "open_url" and "youtube.com" in i.parameters["url"]
+
+
+def test_fuzzy_match_tolerates_misspelling():
+    from controller.sites import SiteStore
+
+    i = WebCommandEngine(sites=SiteStore()).decide(VoiceEvent(text="go to githb"))
+    assert i.action == "open_url" and "github.com" in i.parameters["url"]
+
+
 def test_unknown_site_resolved_and_saved(tmp_path):
     from controller.sites import SiteStore
 

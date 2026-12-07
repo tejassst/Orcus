@@ -50,54 +50,62 @@ class Pipeline:
         started = perf_counter()
         raw = event.model_dump()
         decision_started = perf_counter()
-        intent = self.engine.decide(event)
+        # A plan is one or more intents (a chain). Most utterances yield one.
+        plan = self.engine.plan(event)
         decision_ms = (perf_counter() - decision_started) * 1000
 
-        if intent is None:
+        if not plan:
             self._audit(
                 event.type, raw, None, {}, None, "no_intent", "skipped",
                 {"decision": round(decision_ms, 2), "total": round((perf_counter() - started) * 1000, 2)},
             )
             return ExecutionResult(status="error", detail="no intent produced")
 
-        policy_started = perf_counter()
         source_name = getattr(event, "name", None)
-        decision = self.policy.evaluate(intent, source_name=source_name)
-        policy_ms = (perf_counter() - policy_started) * 1000
-        if decision.requires_confirmation:
-            intent.parameters = decision.normalized_parameters
-            self._pending = PendingConfirmation(event.type, raw, intent, time())
-            self._audit(
-                event.type, raw, intent.action, intent.parameters,
-                intent.confidence, decision.reason, "pending",
-                {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
-                 "total": round((perf_counter() - started) * 1000, 2)},
-            )
-            return ExecutionResult(
-                status="confirmation_required",
-                detail=f"confirm action '{intent.action}' to continue",
-            )
-        if not decision.allowed:
-            self._audit(
-                event.type, raw, intent.action, intent.parameters,
-                intent.confidence, f"denied: {decision.reason}", "skipped",
-                {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
-                 "total": round((perf_counter() - started) * 1000, 2)},
-            )
-            return ExecutionResult(status="error", detail=decision.reason)
+        result = ExecutionResult(status="error", detail="no intent produced")
+        # Run each step in order; a denied or confirmation-required step stops
+        # the chain (later steps are not run).
+        for intent in plan:
+            policy_started = perf_counter()
+            decision = self.policy.evaluate(intent, source_name=source_name)
+            policy_ms = (perf_counter() - policy_started) * 1000
 
-        # Execute with policy-normalized parameters.
-        intent.parameters = decision.normalized_parameters
-        execute_started = perf_counter()
-        result = self.controller.execute(intent)
-        execute_ms = (perf_counter() - execute_started) * 1000
-        self._audit(
-            event.type, raw, intent.action, intent.parameters,
-            intent.confidence, "allowed", result.status,
-            {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
-             "execute": round(execute_ms, 2),
-             "total": round((perf_counter() - started) * 1000, 2)},
-        )
+            if decision.requires_confirmation:
+                intent.parameters = decision.normalized_parameters
+                self._pending = PendingConfirmation(event.type, raw, intent, time())
+                self._audit(
+                    event.type, raw, intent.action, intent.parameters,
+                    intent.confidence, decision.reason, "pending",
+                    {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
+                     "total": round((perf_counter() - started) * 1000, 2)},
+                )
+                return ExecutionResult(
+                    status="confirmation_required",
+                    detail=f"confirm action '{intent.action}' to continue",
+                )
+            if not decision.allowed:
+                self._audit(
+                    event.type, raw, intent.action, intent.parameters,
+                    intent.confidence, f"denied: {decision.reason}", "skipped",
+                    {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
+                     "total": round((perf_counter() - started) * 1000, 2)},
+                )
+                return ExecutionResult(status="error", detail=decision.reason)
+
+            # Execute with policy-normalized parameters.
+            intent.parameters = decision.normalized_parameters
+            execute_started = perf_counter()
+            result = self.controller.execute(intent)
+            execute_ms = (perf_counter() - execute_started) * 1000
+            self._audit(
+                event.type, raw, intent.action, intent.parameters,
+                intent.confidence, "allowed", result.status,
+                {"decision": round(decision_ms, 2), "policy": round(policy_ms, 2),
+                 "execute": round(execute_ms, 2),
+                 "total": round((perf_counter() - started) * 1000, 2)},
+            )
+            if result.status != "success":
+                break  # a failed step stops the chain
         return result
 
     def confirm_pending(self, confirmed: bool) -> ExecutionResult:

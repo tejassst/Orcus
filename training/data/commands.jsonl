@@ -1,244 +1,1020 @@
-{"text": "go to desktop five", "action": "switch_workspace"}
-{"text": "last song", "action": "previous_track"}
-{"text": "get discord going", "action": "open_app"}
-{"text": "mute", "action": "mute"}
-{"text": "move the window left", "action": "move_window"}
-{"text": "close the window", "action": "close_app"}
-{"text": "mute the audio", "action": "mute"}
-{"text": "please launch chrome", "action": "open_app"}
-{"text": "launch kitty", "action": "open_app"}
-{"text": "what's the capital of france", "action": "none"}
-{"text": "switch to the next workspace", "action": "next_workspace"}
-{"text": "move this window", "action": "move_window"}
-{"text": "mute the sound", "action": "mute"}
-{"text": "move to desktop two", "action": "switch_workspace"}
-{"text": "get the music player going", "action": "open_app"}
-{"text": "silence", "action": "mute"}
-{"text": "bump the volume", "action": "volume_up"}
-{"text": "can you open slack", "action": "open_app"}
-{"text": "toggle playback", "action": "play_pause"}
-{"text": "lock it", "action": "lock_screen"}
-{"text": "replay the previous song", "action": "previous_track"}
-{"text": "crank it up", "action": "volume_up"}
-{"text": "bring up kitty", "action": "open_app"}
-{"text": "mute it", "action": "mute"}
-{"text": "switch to desktop 9", "action": "switch_workspace"}
-{"text": "pump up the volume", "action": "volume_up"}
-{"text": "next track", "action": "next_track"}
-{"text": "lock my screen", "action": "lock_screen"}
-{"text": "open up the browser", "action": "open_app"}
-{"text": "move to desktop six", "action": "switch_workspace"}
-{"text": "go to the next track", "action": "next_track"}
-{"text": "what's on my calendar", "action": "none"}
-{"text": "play the song", "action": "play_pause"}
-{"text": "lock the computer", "action": "lock_screen"}
-{"text": "move to the next desktop", "action": "next_workspace"}
-{"text": "run obsidian", "action": "open_app"}
-{"text": "next desktop please", "action": "next_workspace"}
-{"text": "open up vs code", "action": "open_app"}
-{"text": "open vs code", "action": "open_app"}
-{"text": "hit play", "action": "play_pause"}
-{"text": "open discord", "action": "open_app"}
-{"text": "set an alarm for 7 am", "action": "none"}
-{"text": "turn off the sound", "action": "mute"}
-{"text": "start up spotify", "action": "open_app"}
-{"text": "define serendipity", "action": "none"}
-{"text": "show workspace 9", "action": "switch_workspace"}
-{"text": "move to desktop 7", "action": "switch_workspace"}
-{"text": "go to workspace 5", "action": "switch_workspace"}
-{"text": "soften the sound", "action": "volume_down"}
-{"text": "take me to workspace one", "action": "switch_workspace"}
-{"text": "switch to workspace six", "action": "switch_workspace"}
-{"text": "go to desktop 9", "action": "switch_workspace"}
-{"text": "run vs code", "action": "open_app"}
-{"text": "make the window wider", "action": "resize_window"}
-{"text": "turn the volume up", "action": "volume_up"}
-{"text": "volume down", "action": "volume_down"}
-{"text": "exit the application", "action": "close_app"}
-{"text": "pause the music", "action": "play_pause"}
-{"text": "go to workspace 3", "action": "switch_workspace"}
-{"text": "bring up the file manager", "action": "open_app"}
-{"text": "show workspace 7", "action": "switch_workspace"}
-{"text": "order a pizza", "action": "none"}
-{"text": "lower the volume", "action": "volume_down"}
-{"text": "please launch the music player", "action": "open_app"}
-{"text": "take me to workspace three", "action": "switch_workspace"}
-{"text": "close the current app", "action": "close_app"}
-{"text": "bring the volume down", "action": "volume_down"}
-{"text": "go back a workspace", "action": "previous_workspace"}
-{"text": "switch to desktop 6", "action": "switch_workspace"}
-{"text": "raise the volume", "action": "volume_up"}
-{"text": "lock the session", "action": "lock_screen"}
-{"text": "go to workspace one", "action": "switch_workspace"}
-{"text": "take me to workspace eight", "action": "switch_workspace"}
-{"text": "make it quieter", "action": "volume_down"}
-{"text": "tell me a joke", "action": "none"}
-{"text": "increase the volume", "action": "volume_up"}
-{"text": "show workspace 3", "action": "switch_workspace"}
-{"text": "launch the terminal", "action": "open_app"}
-{"text": "go to workspace 9", "action": "switch_workspace"}
-{"text": "put focus on the window", "action": "focus_window"}
-{"text": "jump to workspace 6", "action": "switch_workspace"}
-{"text": "workspace four", "action": "switch_workspace"}
-{"text": "play the music", "action": "play_pause"}
-{"text": "remind me to call mom", "action": "none"}
-{"text": "switch to desktop three", "action": "switch_workspace"}
-{"text": "pause it", "action": "play_pause"}
-{"text": "go back a song", "action": "previous_track"}
-{"text": "pause the video", "action": "play_pause"}
-{"text": "open blender", "action": "open_app"}
-{"text": "next song", "action": "next_track"}
-{"text": "switch to workspace 2", "action": "switch_workspace"}
-{"text": "turn it up", "action": "volume_up"}
-{"text": "take me to workspace 8", "action": "switch_workspace"}
-{"text": "bring up firefox", "action": "open_app"}
-{"text": "louder", "action": "volume_up"}
-{"text": "decrease the volume", "action": "volume_down"}
-{"text": "run the terminal", "action": "open_app"}
-{"text": "please launch discord", "action": "open_app"}
-{"text": "bring up chrome", "action": "open_app"}
-{"text": "move to desktop 6", "action": "switch_workspace"}
-{"text": "what's my schedule tomorrow", "action": "none"}
-{"text": "how are you doing", "action": "none"}
-{"text": "open up obsidian", "action": "open_app"}
-{"text": "can you open discord", "action": "open_app"}
-{"text": "previous workspace", "action": "previous_workspace"}
-{"text": "send an email to john", "action": "none"}
-{"text": "jump to workspace five", "action": "switch_workspace"}
-{"text": "bring up the browser", "action": "open_app"}
-{"text": "go to desktop two", "action": "switch_workspace"}
-{"text": "next tune", "action": "next_track"}
-{"text": "resume the music", "action": "play_pause"}
-{"text": "flip to the next workspace", "action": "next_workspace"}
-{"text": "go to desktop six", "action": "switch_workspace"}
-{"text": "reposition the window", "action": "move_window"}
-{"text": "start steam", "action": "open_app"}
-{"text": "please launch the file manager", "action": "open_app"}
-{"text": "workspace to the left", "action": "previous_workspace"}
-{"text": "start up chrome", "action": "open_app"}
-{"text": "translate hello to french", "action": "none"}
-{"text": "take me to workspace 2", "action": "switch_workspace"}
-{"text": "switch to workspace 7", "action": "switch_workspace"}
-{"text": "play the next song", "action": "next_track"}
-{"text": "fire up the music player", "action": "open_app"}
-{"text": "resize the window", "action": "resize_window"}
-{"text": "who won the game last night", "action": "none"}
-{"text": "run chrome", "action": "open_app"}
-{"text": "next workspace", "action": "next_workspace"}
-{"text": "skip forward", "action": "next_track"}
-{"text": "focus the active window", "action": "focus_window"}
-{"text": "start up firefox", "action": "open_app"}
+{"text": "workpace to the right", "action": "next_workspace"}
+{"text": "would you move it to the other side", "action": "move_window"}
+{"text": "would you yeah turn the volume up", "action": "volume_up"}
+{"text": "okay lock my screen", "action": "lock_screen"}
+{"text": "go to deskop five", "action": "switch_workspace"}
+{"text": "please shrink the window", "action": "resize_window"}
+{"text": "please launch vs code", "action": "open_app"}
+{"text": "i need you to lock the screen", "action": "lock_screen"}
+{"text": "alright quit the app", "action": "close_app"}
+{"text": "the workspace before this", "action": "previous_workspace"}
+{"text": "okay lower the volume", "action": "volume_down"}
+{"text": "so lock my pc", "action": "lock_screen"}
+{"text": "move the couch to the other wall", "action": "none"}
+{"text": "could you kill the sound", "action": "mute"}
+{"text": "please kill this app", "action": "close_app"}
+{"text": "boost the volume", "action": "volume_up"}
+{"text": "relay the previous song", "action": "previous_track"}
+{"text": "alright expand this window", "action": "resize_window"}
+{"text": "uh lock the sessin", "action": "lock_screen"}
+{"text": "i need you to mute the sound", "action": "mute"}
+{"text": "flip to workspace eight", "action": "switch_workspace"}
+{"text": "i need you to crank it up", "action": "volume_up"}
+{"text": "move the wndow down", "action": "move_window"}
+{"text": "so move two the next destop", "action": "next_workspace"}
+{"text": "okay one workspace back", "action": "previous_workspace"}
+{"text": "close the door please", "action": "none"}
+{"text": "move it to the other side right now", "action": "move_window"}
+{"text": "please lock my pc right now", "action": "lock_screen"}
+{"text": "would you move to the next song", "action": "next_track"}
+{"text": "pevious track", "action": "previous_track"}
+{"text": "preious desktop", "action": "previous_workspace"}
+{"text": "uh turn it down a bit", "action": "volume_down"}
+{"text": "please next song", "action": "next_track"}
+{"text": "alright go back a song", "action": "previous_track"}
+{"text": "i want to the workspace before this", "action": "previous_workspace"}
 {"text": "what's the weather today", "action": "none"}
-{"text": "take me to workspace 3", "action": "switch_workspace"}
-{"text": "make this window smaller", "action": "resize_window"}
-{"text": "open up the terminal", "action": "open_app"}
-{"text": "volume up", "action": "volume_up"}
-{"text": "resize it", "action": "resize_window"}
-{"text": "switch to workspace 6", "action": "switch_workspace"}
-{"text": "close this", "action": "close_app"}
-{"text": "move to desktop seven", "action": "switch_workspace"}
-{"text": "fire up steam", "action": "open_app"}
-{"text": "previous track", "action": "previous_track"}
-{"text": "take me to workspace 5", "action": "switch_workspace"}
-{"text": "workspace to the right", "action": "next_workspace"}
-{"text": "quit this application", "action": "close_app"}
-{"text": "open up the music player", "action": "open_app"}
+{"text": "fire up firefox", "action": "open_app"}
+{"text": "i need you to flip to the next workspace for me", "action": "next_workspace"}
+{"text": "okay flip to the next workspae", "action": "next_workspace"}
+{"text": "move to desktop 7", "action": "switch_workspace"}
+{"text": "replay the previous song for me", "action": "previous_track"}
+{"text": "yeah previous workspace", "action": "previous_workspace"}
+{"text": "play the previous track please", "action": "previous_track"}
+{"text": "alright what's my schedule tomorrow", "action": "none"}
+{"text": "lock it", "action": "lock_screen"}
+{"text": "could you alright resize it", "action": "resize_window"}
+{"text": "so put focus on the window", "action": "focus_window"}
+{"text": "can you focus on this window", "action": "focus_window"}
+{"text": "i need you two play the song", "action": "play_pause"}
+{"text": "that's a big volume of work", "action": "none"}
+{"text": "pause it", "action": "play_pause"}
+{"text": "launch ktty", "action": "open_app"}
+{"text": "would you what's the capital of france", "action": "none"}
+{"text": "uh flip to workspace six", "action": "switch_workspace"}
+{"text": "hit play", "action": "play_pause"}
+{"text": "go back a song right now", "action": "previous_track"}
+{"text": "volume down", "action": "volume_down"}
+{"text": "drop the volume", "action": "volume_down"}
+{"text": "i need you to what's my schedule tomorrow", "action": "none"}
+{"text": "i want to get kitty going", "action": "open_app"}
+{"text": "please skip track", "action": "next_track"}
+{"text": "can you lower the volume", "action": "volume_down"}
+{"text": "move to the previous desktop", "action": "previous_workspace"}
+{"text": "uh the next song on the radio was great", "action": "none"}
+{"text": "please okay boost the volume", "action": "volume_up"}
+{"text": "please alrigt give me the music player", "action": "open_app"}
+{"text": "fous here", "action": "focus_window"}
+{"text": "soften the sound", "action": "volume_down"}
+{"text": "could you lock the session", "action": "lock_screen"}
+{"text": "uh lock my screen", "action": "lock_screen"}
+{"text": "can you open firefox", "action": "open_app"}
 {"text": "secure the screen", "action": "lock_screen"}
-{"text": "back one workspace", "action": "previous_workspace"}
-{"text": "skip track", "action": "next_track"}
-{"text": "start up the file manager", "action": "open_app"}
-{"text": "fire up spotify", "action": "open_app"}
-{"text": "go to desktop 4", "action": "switch_workspace"}
-{"text": "screen lock", "action": "lock_screen"}
-{"text": "take me to workspace five", "action": "switch_workspace"}
-{"text": "raise this window", "action": "focus_window"}
-{"text": "bring up slack", "action": "open_app"}
-{"text": "previous desktop", "action": "previous_workspace"}
-{"text": "switch to desktop 3", "action": "switch_workspace"}
-{"text": "show workspace six", "action": "switch_workspace"}
-{"text": "open up slack", "action": "open_app"}
-{"text": "play", "action": "play_pause"}
-{"text": "go to desktop nine", "action": "switch_workspace"}
-{"text": "play the previous track", "action": "previous_track"}
-{"text": "go to workspace 4", "action": "switch_workspace"}
-{"text": "please launch blender", "action": "open_app"}
-{"text": "bring this window to the front", "action": "focus_window"}
-{"text": "bring up the music player", "action": "open_app"}
-{"text": "toggle mute", "action": "mute"}
-{"text": "open chrome", "action": "open_app"}
-{"text": "make the window bigger", "action": "resize_window"}
-{"text": "switch to desktop 8", "action": "switch_workspace"}
-{"text": "resume playback", "action": "play_pause"}
-{"text": "get blender going", "action": "open_app"}
+{"text": "translate hello to french", "action": "none"}
+{"text": "yeah play the necks song", "action": "next_track"}
+{"text": "kill this tab thanks", "action": "close_tab"}
+{"text": "open the window it's hot in here", "action": "none"}
+{"text": "shut down this app", "action": "close_app"}
+{"text": "i want to focus here thanks", "action": "focus_window"}
+{"text": "previos song", "action": "previous_track"}
+{"text": "exit the application now", "action": "close_app"}
+{"text": "yeah close tab", "action": "close_tab"}
+{"text": "mute the sound", "action": "mute"}
+{"text": "the song befre this", "action": "previous_track"}
+{"text": "uh close the application", "action": "close_app"}
+{"text": "i need you to desktop 7 please", "action": "switch_workspace"}
+{"text": "advance to the next desktop", "action": "next_workspace"}
+{"text": "so kill this tab", "action": "close_tab"}
+{"text": "who won the game last night", "action": "none"}
 {"text": "focus the window", "action": "focus_window"}
-{"text": "enlarge the window", "action": "resize_window"}
-{"text": "lock my pc", "action": "lock_screen"}
-{"text": "workspace one", "action": "switch_workspace"}
-{"text": "what's two plus two", "action": "none"}
-{"text": "what time is it", "action": "none"}
-{"text": "open spotify", "action": "open_app"}
-{"text": "workspace two", "action": "switch_workspace"}
-{"text": "please launch steam", "action": "open_app"}
-{"text": "move the window to the right", "action": "move_window"}
-{"text": "launch steam", "action": "open_app"}
-{"text": "fire up slack", "action": "open_app"}
-{"text": "back a track", "action": "previous_track"}
-{"text": "shift the window", "action": "move_window"}
-{"text": "focus on this window", "action": "focus_window"}
-{"text": "close the app", "action": "close_app"}
-{"text": "make it louder", "action": "volume_up"}
-{"text": "search for pasta recipes", "action": "none"}
-{"text": "workspace 4", "action": "switch_workspace"}
-{"text": "launch the file manager", "action": "open_app"}
-{"text": "give focus to the window", "action": "focus_window"}
-{"text": "move it to the other side", "action": "move_window"}
-{"text": "turn it down", "action": "volume_down"}
-{"text": "open up spotify", "action": "open_app"}
-{"text": "switch to desktop one", "action": "switch_workspace"}
-{"text": "run firefox", "action": "open_app"}
-{"text": "go to workspace seven", "action": "switch_workspace"}
-{"text": "turn the volume down", "action": "volume_down"}
-{"text": "go to the next workspace", "action": "next_workspace"}
-{"text": "skip this song", "action": "next_track"}
-{"text": "shrink the window", "action": "resize_window"}
-{"text": "play it", "action": "play_pause"}
-{"text": "launch spotify", "action": "open_app"}
-{"text": "go to workspace 2", "action": "switch_workspace"}
-{"text": "switch to desktop two", "action": "switch_workspace"}
-{"text": "quieter", "action": "volume_down"}
-{"text": "jump to workspace six", "action": "switch_workspace"}
-{"text": "launch chrome", "action": "open_app"}
-{"text": "lock the screen", "action": "lock_screen"}
-{"text": "move the window", "action": "move_window"}
-{"text": "please launch slack", "action": "open_app"}
-{"text": "shut this app", "action": "close_app"}
-{"text": "run the file manager", "action": "open_app"}
-{"text": "take me to workspace 1", "action": "switch_workspace"}
-{"text": "show workspace one", "action": "switch_workspace"}
-{"text": "can you open steam", "action": "open_app"}
-{"text": "fire up vs code", "action": "open_app"}
-{"text": "fire up the file manager", "action": "open_app"}
-{"text": "close it", "action": "close_app"}
-{"text": "open steam", "action": "open_app"}
-{"text": "can you open the terminal", "action": "open_app"}
-{"text": "switch to the previous workspace", "action": "previous_workspace"}
-{"text": "take me to workspace 4", "action": "switch_workspace"}
-{"text": "previous song", "action": "previous_track"}
-{"text": "go to the last workspace", "action": "previous_workspace"}
-{"text": "workspace six", "action": "switch_workspace"}
-{"text": "move to desktop 5", "action": "switch_workspace"}
-{"text": "how tall is mount everest", "action": "none"}
+{"text": "alright next track", "action": "next_track"}
+{"text": "make it smaller", "action": "resize_window"}
+{"text": "play", "action": "play_pause"}
+{"text": "move this to the left", "action": "move_window"}
+{"text": "um no sound", "action": "mute"}
+{"text": "so skip this one pleae", "action": "next_track"}
+{"text": "hey make the window bigger", "action": "resize_window"}
+{"text": "move to the next dektop", "action": "next_workspace"}
+{"text": "hey move the window real quick", "action": "move_window"}
+{"text": "raise this window", "action": "focus_window"}
+{"text": "could you play the next song", "action": "next_track"}
+{"text": "yeah soften the sound", "action": "volume_down"}
+{"text": "play the previous trak", "action": "previous_track"}
+{"text": "turn the voume up", "action": "volume_up"}
+{"text": "uh exit this tab", "action": "close_tab"}
+{"text": "pull up frefox", "action": "open_app"}
+{"text": "alright a little quieter", "action": "volume_down"}
+{"text": "stat the car", "action": "none"}
+{"text": "pause the music", "action": "play_pause"}
+{"text": "hey focus here", "action": "focus_window"}
+{"text": "pase", "action": "play_pause"}
+{"text": "i need you to previous workspace", "action": "previous_workspace"}
+{"text": "i need you to move this to the left", "action": "move_window"}
+{"text": "previous desktop thanks", "action": "previous_workspace"}
+{"text": "forward a workspace please", "action": "next_workspace"}
+{"text": "alright bring up spotify", "action": "open_app"}
+{"text": "i need you to quit the program", "action": "close_app"}
+{"text": "could you turn the volume down", "action": "volume_down"}
+{"text": "so skip frward", "action": "next_track"}
+{"text": "resize it", "action": "resize_window"}
+{"text": "what's the capital of france please", "action": "none"}
+{"text": "move to the next desktop", "action": "next_workspace"}
+{"text": "turn it up thanks", "action": "volume_up"}
+{"text": "could you alright grow the window", "action": "resize_window"}
+{"text": "wuld you make it bigger", "action": "resize_window"}
+{"text": "please lock it", "action": "lock_screen"}
+{"text": "desktop five please", "action": "switch_workspace"}
+{"text": "bring up firefox", "action": "open_app"}
+{"text": "put focus on the window", "action": "focus_window"}
+{"text": "would you lock the screen", "action": "lock_screen"}
+{"text": "make the window bigger now", "action": "resize_window"}
+{"text": "pause the music right now", "action": "play_pause"}
+{"text": "focs the active window", "action": "focus_window"}
+{"text": "okay focus on this window", "action": "focus_window"}
+{"text": "i want to so next desktop pleae", "action": "next_workspace"}
+{"text": "volume up", "action": "volume_up"}
+{"text": "i want to reposition the window", "action": "move_window"}
+{"text": "hey play soething next thanks", "action": "next_track"}
+{"text": "okay focus here", "action": "focus_window"}
+{"text": "okay start the music for me", "action": "play_pause"}
 {"text": "cut the sound", "action": "mute"}
-{"text": "jump to workspace one", "action": "switch_workspace"}
-{"text": "go to desktop 6", "action": "switch_workspace"}
-{"text": "pause", "action": "play_pause"}
-{"text": "read me the news", "action": "none"}
-{"text": "launch the music player", "action": "open_app"}
-{"text": "workspace 7", "action": "switch_workspace"}
+{"text": "close the window", "action": "close_app"}
+{"text": "i want to play the song", "action": "play_pause"}
+{"text": "can you volue up", "action": "volume_up"}
+{"text": "would you one workspace back", "action": "previous_workspace"}
+{"text": "could you bring the volume down", "action": "volume_down"}
+{"text": "would you send me to workspace 6", "action": "switch_workspace"}
+{"text": "can you next track", "action": "next_track"}
+{"text": "make it quieter", "action": "volume_down"}
+{"text": "move the window to the right", "action": "move_window"}
+{"text": "jump into the terminal", "action": "open_app"}
+{"text": "would you kill the sound", "action": "mute"}
+{"text": "go to desktop sven", "action": "switch_workspace"}
+{"text": "please open up slack", "action": "open_app"}
+{"text": "i need you to turn it up a bit thans", "action": "volume_up"}
+{"text": "start the browser thanks", "action": "open_app"}
+{"text": "please go back a workspace", "action": "previous_workspace"}
+{"text": "grow the window", "action": "resize_window"}
+{"text": "could you hey close the app", "action": "close_app"}
+{"text": "yeah focus the window", "action": "focus_window"}
+{"text": "move to the necks desktop", "action": "next_workspace"}
+{"text": "yeah cut the sound", "action": "mute"}
+{"text": "please increase the volue", "action": "volume_up"}
+{"text": "lock up the computr", "action": "lock_screen"}
+{"text": "the work space before this now", "action": "previous_workspace"}
+{"text": "enlarge the window", "action": "resize_window"}
+{"text": "workspace to the left", "action": "previous_workspace"}
+{"text": "pump up the volume", "action": "volume_up"}
 {"text": "unmute", "action": "mute"}
-{"text": "get vs code going", "action": "open_app"}
-{"text": "switch to workspace 8", "action": "switch_workspace"}
-{"text": "go to desktop three", "action": "switch_workspace"}
-{"text": "run blender", "action": "open_app"}
-{"text": "show workspace 8", "action": "switch_workspace"}
-{"text": "go to workspace six", "action": "switch_workspace"}
+{"text": "alright close the tab", "action": "close_tab"}
+{"text": "can you turn off the sound", "action": "mute"}
+{"text": "please restart the prvious trak", "action": "previous_track"}
+{"text": "silence", "action": "mute"}
+{"text": "alright send me to workspace seven", "action": "switch_workspace"}
+{"text": "restart the previous trak", "action": "previous_track"}
+{"text": "mute the audio", "action": "mute"}
+{"text": "um search for pasta recies", "action": "none"}
+{"text": "hey open up steam", "action": "open_app"}
+{"text": "next song", "action": "next_track"}
+{"text": "so pause now", "action": "play_pause"}
+{"text": "i need you to mute", "action": "mute"}
+{"text": "previous workspace", "action": "previous_workspace"}
+{"text": "i need you to one workspace over", "action": "next_workspace"}
+{"text": "i need you to advance to the next desktop", "action": "next_workspace"}
+{"text": "open discord", "action": "open_app"}
+{"text": "so close tab", "action": "close_tab"}
+{"text": "i want to move it to the other side", "action": "move_window"}
+{"text": "cose this tab for me", "action": "close_tab"}
+{"text": "would you flip to workspace 7 please", "action": "switch_workspace"}
+{"text": "no sound for me", "action": "mute"}
+{"text": "back a track", "action": "previous_track"}
+{"text": "i need you to search for pasta recipes", "action": "none"}
+{"text": "order a pizza", "action": "none"}
+{"text": "togle mute", "action": "mute"}
+{"text": "make the window wider", "action": "resize_window"}
+{"text": "play the music", "action": "play_pause"}
+{"text": "louder", "action": "volume_up"}
+{"text": "can you close the tab", "action": "close_tab"}
+{"text": "next tune", "action": "next_track"}
+{"text": "make this window smaller now", "action": "resize_window"}
+{"text": "alright the song befoe this", "action": "previous_track"}
+{"text": "move the window left right now", "action": "move_window"}
+{"text": "alright enlarge the window", "action": "resize_window"}
+{"text": "okay drop the volume", "action": "volume_down"}
+{"text": "switch to the previous workspace", "action": "previous_workspace"}
+{"text": "drop the volume thanks", "action": "volume_down"}
+{"text": "switch to desktop 9", "action": "switch_workspace"}
+{"text": "shut this app for me", "action": "close_app"}
+{"text": "alright make it quieter now", "action": "volume_down"}
+{"text": "move the window real quick", "action": "move_window"}
+{"text": "please pause the track", "action": "play_pause"}
+{"text": "turn the volume down real quick", "action": "volume_down"}
+{"text": "go back a song for me", "action": "previous_track"}
+{"text": "can you move the window left", "action": "move_window"}
+{"text": "move the couch to the other wall real quick", "action": "none"}
+{"text": "show workspace one", "action": "switch_workspace"}
+{"text": "uh close this window", "action": "close_app"}
+{"text": "uh toggle mute", "action": "mute"}
+{"text": "move this to the left please", "action": "move_window"}
+{"text": "close the curent app", "action": "close_app"}
+{"text": "move the winow up", "action": "move_window"}
+{"text": "a little louder", "action": "volume_up"}
+{"text": "run chrome", "action": "open_app"}
+{"text": "advance to the next desktop right now", "action": "next_workspace"}
+{"text": "yeah bring this window to the front", "action": "focus_window"}
+{"text": "move the window down", "action": "move_window"}
+{"text": "play the track please", "action": "play_pause"}
+{"text": "bring up work space 9", "action": "switch_workspace"}
+{"text": "i need you to move the window", "action": "move_window"}
+{"text": "so make it smaller", "action": "resize_window"}
+{"text": "um move it to the other side", "action": "move_window"}
+{"text": "yeah increase the volume", "action": "volume_up"}
+{"text": "make the window bigger", "action": "resize_window"}
+{"text": "clothes this tab", "action": "close_tab"}
+{"text": "uh move to the next song", "action": "next_track"}
+{"text": "i need you to workspace four", "action": "switch_workspace"}
+{"text": "next desktop please", "action": "next_workspace"}
+{"text": "can you move this window", "action": "move_window"}
+{"text": "put focus on the window real quick", "action": "focus_window"}
+{"text": "clothes the open tab", "action": "close_tab"}
+{"text": "prvious track", "action": "previous_track"}
+{"text": "bring this window to the front", "action": "focus_window"}
+{"text": "advance two the next desktop", "action": "next_workspace"}
+{"text": "alright the song before this", "action": "previous_track"}
+{"text": "go to desktop 5", "action": "switch_workspace"}
+{"text": "go to desktop 1", "action": "switch_workspace"}
+{"text": "cold you go back a workspace", "action": "previous_workspace"}
+{"text": "bump the volume now", "action": "volume_up"}
+{"text": "would you play the previous track", "action": "previous_track"}
+{"text": "increase the volume", "action": "volume_up"}
+{"text": "move to desktop 5", "action": "switch_workspace"}
+{"text": "turn left at the next lght", "action": "none"}
+{"text": "yeah unmute for me", "action": "mute"}
+{"text": "i need you to yeah move this window", "action": "move_window"}
+{"text": "can you next workspae", "action": "next_workspace"}
+{"text": "would you secure the screen", "action": "lock_screen"}
+{"text": "uh lock up the computer right now", "action": "lock_screen"}
+{"text": "toggle mute thanks", "action": "mute"}
+{"text": "show workspce six", "action": "switch_workspace"}
+{"text": "restart the previous trak thanks", "action": "previous_track"}
+{"text": "move the window to the right right now", "action": "move_window"}
+{"text": "uh focus the active window please", "action": "focus_window"}
+{"text": "alright focus the active window", "action": "focus_window"}
+{"text": "hey focus on this window", "action": "focus_window"}
+{"text": "shrink the window for me", "action": "resize_window"}
+{"text": "i need you to go to the next wrkspace now", "action": "next_workspace"}
+{"text": "can you order a pizza", "action": "none"}
+{"text": "close the winow", "action": "close_app"}
+{"text": "jump into steam", "action": "open_app"}
+{"text": "okay make this window smaller", "action": "resize_window"}
+{"text": "turn it up now", "action": "volume_up"}
+{"text": "i want to take me to workspace 8", "action": "switch_workspace"}
+{"text": "shift the window", "action": "move_window"}
+{"text": "lock the mchine", "action": "lock_screen"}
+{"text": "run to the store for me", "action": "none"}
+{"text": "resume playback for me", "action": "play_pause"}
+{"text": "lower the volume real quick", "action": "volume_down"}
+{"text": "could you skip track", "action": "next_track"}
+{"text": "focus the active window real quick", "action": "focus_window"}
+{"text": "i need you to put focus on the window", "action": "focus_window"}
+{"text": "make this window saller", "action": "resize_window"}
+{"text": "quit the app real quick", "action": "close_app"}
+{"text": "move it to the other side", "action": "move_window"}
+{"text": "let's open slack", "action": "open_app"}
+{"text": "i need you to move to the next desktop", "action": "next_workspace"}
+{"text": "can you okay show workspace three", "action": "switch_workspace"}
+{"text": "paws it", "action": "play_pause"}
+{"text": "close the browser tab", "action": "close_tab"}
+{"text": "i want to bring up workspace 1", "action": "switch_workspace"}
+{"text": "voume down", "action": "volume_down"}
+{"text": "okay switch to the previous workspace", "action": "previous_workspace"}
+{"text": "loc the computer", "action": "lock_screen"}
+{"text": "so fire up vs code", "action": "open_app"}
+{"text": "go back one song", "action": "previous_track"}
+{"text": "alright skip this song", "action": "next_track"}
+{"text": "hey restart the previous track", "action": "previous_track"}
+{"text": "i need you to unpause", "action": "play_pause"}
+{"text": "hey previous song now", "action": "previous_track"}
+{"text": "no sound now", "action": "mute"}
+{"text": "brig this to the front", "action": "focus_window"}
+{"text": "skip trak", "action": "next_track"}
+{"text": "flip to the next workspace", "action": "next_workspace"}
+{"text": "flip two workspace 5", "action": "switch_workspace"}
+{"text": "could you mute", "action": "mute"}
+{"text": "the next song on the radio was great", "action": "none"}
+{"text": "i want to a little louder real quik", "action": "volume_up"}
+{"text": "i need you to alright bring this to the front", "action": "focus_window"}
+{"text": "yeah play the track", "action": "play_pause"}
+{"text": "okay quit this applcation", "action": "close_app"}
+{"text": "what's on my calendar", "action": "none"}
+{"text": "move to desktop 8", "action": "switch_workspace"}
+{"text": "i need you to yeah raise this window", "action": "focus_window"}
+{"text": "the workspace before this for me", "action": "previous_workspace"}
+{"text": "i need you to bring up the terminal", "action": "open_app"}
+{"text": "rase the volume", "action": "volume_up"}
+{"text": "please back a trak", "action": "previous_track"}
+{"text": "can you put me on workspace 4", "action": "switch_workspace"}
+{"text": "lock the sesion", "action": "lock_screen"}
+{"text": "go to desktop nine", "action": "switch_workspace"}
+{"text": "hey close this window", "action": "close_app"}
+{"text": "play something next real quick", "action": "next_track"}
+{"text": "define serendipity", "action": "none"}
+{"text": "crnk it up", "action": "volume_up"}
+{"text": "skip this one thanks", "action": "next_track"}
+{"text": "quit this application right now", "action": "close_app"}
+{"text": "open the window it's hot in here real quick", "action": "none"}
+{"text": "alright close the browser tab thanks", "action": "close_tab"}
+{"text": "cloe the open tab", "action": "close_tab"}
+{"text": "make it louder please", "action": "volume_up"}
+{"text": "can you go back one song", "action": "previous_track"}
+{"text": "focus on your homework real quick", "action": "none"}
+{"text": "i need you to what time is it", "action": "none"}
+{"text": "uh skip this song", "action": "next_track"}
+{"text": "exit the application", "action": "close_app"}
+{"text": "move the window to the rigt", "action": "move_window"}
+{"text": "alright screen lock", "action": "lock_screen"}
+{"text": "play with the dog", "action": "none"}
+{"text": "skip forward", "action": "next_track"}
+{"text": "drop the volume now", "action": "volume_down"}
+{"text": "okay shut this app", "action": "close_app"}
+{"text": "focus the winow", "action": "focus_window"}
+{"text": "please boot up vs code", "action": "open_app"}
+{"text": "toggle moot", "action": "mute"}
+{"text": "skip trck", "action": "next_track"}
+{"text": "could you workspace to the left", "action": "previous_workspace"}
+{"text": "brng this to the front", "action": "focus_window"}
+{"text": "play the previous track", "action": "previous_track"}
+{"text": "expand this window", "action": "resize_window"}
+{"text": "workspace to the right", "action": "next_workspace"}
+{"text": "would you move to the next desktop", "action": "next_workspace"}
+{"text": "please workspace to the right", "action": "next_workspace"}
+{"text": "can you close the app", "action": "close_app"}
+{"text": "i want to uh go to workspce 5", "action": "switch_workspace"}
+{"text": "forwrd a workspace", "action": "next_workspace"}
+{"text": "i want to play it", "action": "play_pause"}
+{"text": "quieter please", "action": "volume_down"}
+{"text": "close that tab", "action": "close_tab"}
+{"text": "um lock the computer right now", "action": "lock_screen"}
+{"text": "move to desktop eight", "action": "switch_workspace"}
+{"text": "lock the screen real quick", "action": "lock_screen"}
+{"text": "please grow the window", "action": "resize_window"}
+{"text": "please skip forward", "action": "next_track"}
+{"text": "hey go back a workspace", "action": "previous_workspace"}
+{"text": "uh close out this tab", "action": "close_tab"}
+{"text": "could you replay the previous song for me", "action": "previous_track"}
+{"text": "yeah next workspace", "action": "next_workspace"}
+{"text": "open up firefox", "action": "open_app"}
+{"text": "tell me a joke", "action": "none"}
+{"text": "quit the app", "action": "close_app"}
+{"text": "fire up the browser", "action": "open_app"}
+{"text": "would you workspace to the right", "action": "next_workspace"}
+{"text": "close out this tab thanks", "action": "close_tab"}
+{"text": "workpace to the left", "action": "previous_workspace"}
+{"text": "would you turn left at the next light", "action": "none"}
+{"text": "could you soften the sound", "action": "volume_down"}
+{"text": "um close the window", "action": "close_app"}
+{"text": "pull up the music player please", "action": "open_app"}
+{"text": "remind me to call mom right now", "action": "none"}
+{"text": "could you next desktop please", "action": "next_workspace"}
+{"text": "incrase the volume", "action": "volume_up"}
+{"text": "mute point, let's move on", "action": "none"}
+{"text": "alright decrease the volume", "action": "volume_down"}
+{"text": "enlarge the windw", "action": "resize_window"}
+{"text": "switch to the next workspace please", "action": "next_workspace"}
+{"text": "can you um next desktop please", "action": "next_workspace"}
+{"text": "alright puse the video", "action": "play_pause"}
+{"text": "volume down right now", "action": "volume_down"}
+{"text": "back a trak", "action": "previous_track"}
+{"text": "focus here please", "action": "focus_window"}
+{"text": "workspace 2", "action": "switch_workspace"}
+{"text": "what's my schedule tomorrow", "action": "none"}
+{"text": "sound off", "action": "mute"}
+{"text": "crank it up", "action": "volume_up"}
+{"text": "could you pause it", "action": "play_pause"}
+{"text": "i want to secure the screen", "action": "lock_screen"}
+{"text": "can you move this to the left", "action": "move_window"}
+{"text": "bring up the file manager", "action": "open_app"}
+{"text": "i need you to um close the browser tab", "action": "close_tab"}
+{"text": "yeah move this window", "action": "move_window"}
+{"text": "please lock the machine", "action": "lock_screen"}
+{"text": "okay one workspace over", "action": "next_workspace"}
+{"text": "turn the volume up", "action": "volume_up"}
+{"text": "quit the prgram", "action": "close_app"}
+{"text": "lower the volume", "action": "volume_down"}
+{"text": "lock the computer", "action": "lock_screen"}
+{"text": "hey turn it up", "action": "volume_up"}
+{"text": "i want to okay put focus on the window", "action": "focus_window"}
+{"text": "go to the next track real quick", "action": "next_track"}
+{"text": "reposition the window thanks", "action": "move_window"}
+{"text": "i need you to read me the news", "action": "none"}
+{"text": "how are you doing now", "action": "none"}
+{"text": "what's the capital of france", "action": "none"}
+{"text": "move the windw down", "action": "move_window"}
+{"text": "close the app real qick", "action": "close_app"}
+{"text": "sitch to the previous workspace", "action": "previous_workspace"}
+{"text": "please okay move to the next song", "action": "next_track"}
+{"text": "please close tab", "action": "close_tab"}
+{"text": "stop the music", "action": "play_pause"}
+{"text": "please put focus on the window", "action": "focus_window"}
+{"text": "toggle playback please", "action": "play_pause"}
+{"text": "pause", "action": "play_pause"}
+{"text": "lock my screen please", "action": "lock_screen"}
+{"text": "yeah move this window please", "action": "move_window"}
+{"text": "um cloe tab", "action": "close_tab"}
+{"text": "um enlarge the window", "action": "resize_window"}
+{"text": "move to deskop three please", "action": "switch_workspace"}
+{"text": "can you screen lock", "action": "lock_screen"}
+{"text": "uh forwrd a work space", "action": "next_workspace"}
+{"text": "i want to move two the previous desktop", "action": "previous_workspace"}
+{"text": "um close this program", "action": "close_app"}
+{"text": "would you so fire up blender", "action": "open_app"}
+{"text": "focus the widow", "action": "focus_window"}
+{"text": "shut this tab", "action": "close_tab"}
+{"text": "bring this to the front", "action": "focus_window"}
+{"text": "move it to the othr side", "action": "move_window"}
+{"text": "could you focus the active window", "action": "focus_window"}
+{"text": "please close this tab", "action": "close_tab"}
+{"text": "alright play", "action": "play_pause"}
+{"text": "yeah translate hello to french", "action": "none"}
+{"text": "turn it down", "action": "volume_down"}
+{"text": "sreen lock", "action": "lock_screen"}
+{"text": "close the current app", "action": "close_app"}
+{"text": "resize that photo for instagram", "action": "none"}
+{"text": "please play the music", "action": "play_pause"}
+{"text": "can you turn it down a bit plese", "action": "volume_down"}
+{"text": "clothes the tab", "action": "close_tab"}
+{"text": "okay toggle playback", "action": "play_pause"}
+{"text": "please make the window wider", "action": "resize_window"}
+{"text": "hey set an alarm for 7 am", "action": "none"}
+{"text": "go to the last wrkspace", "action": "previous_workspace"}
+{"text": "i need you to workspce to the left", "action": "previous_workspace"}
+{"text": "i want to exit this tab", "action": "close_tab"}
+{"text": "would you lock up the computer", "action": "lock_screen"}
+{"text": "what's two plus two right now", "action": "none"}
+{"text": "okay screen lock", "action": "lock_screen"}
+{"text": "how are you doing", "action": "none"}
+{"text": "lock up the computer", "action": "lock_screen"}
+{"text": "would you turn it down a bit now", "action": "volume_down"}
+{"text": "uh kill this app", "action": "close_app"}
+{"text": "unmute real quick", "action": "mute"}
+{"text": "wuld you um cut the sound", "action": "mute"}
+{"text": "resize it thanks", "action": "resize_window"}
+{"text": "hey lock the session now", "action": "lock_screen"}
+{"text": "hey previous desktop", "action": "previous_workspace"}
+{"text": "could you skip this song", "action": "next_track"}
+{"text": "restart the previus track", "action": "previous_track"}
+{"text": "could you launch kitty real quick", "action": "open_app"}
+{"text": "so that's a big volume of work", "action": "none"}
+{"text": "flip to the next worksace", "action": "next_workspace"}
+{"text": "yeah kill this tab", "action": "close_tab"}
+{"text": "um raise this window", "action": "focus_window"}
+{"text": "could you moot real quick", "action": "mute"}
+{"text": "fous the active window", "action": "focus_window"}
+{"text": "uh close the app", "action": "close_app"}
+{"text": "please open obsidian", "action": "open_app"}
+{"text": "i want to clothes the tab", "action": "close_tab"}
+{"text": "hey turn it down", "action": "volume_down"}
+{"text": "play the musc", "action": "play_pause"}
+{"text": "kill the sound right now", "action": "mute"}
+{"text": "show workspace 9", "action": "switch_workspace"}
+{"text": "resume the music", "action": "play_pause"}
+{"text": "hey close the open tab", "action": "close_tab"}
+{"text": "bring up workspace seven", "action": "switch_workspace"}
+{"text": "so next trak", "action": "next_track"}
+{"text": "i want to move this winow", "action": "move_window"}
+{"text": "could you uh lock the machine", "action": "lock_screen"}
+{"text": "would you previous workspace", "action": "previous_workspace"}
+{"text": "bump the voume for me", "action": "volume_up"}
+{"text": "close this prgram", "action": "close_app"}
+{"text": "please yeah flip to the necks workspace", "action": "next_workspace"}
+{"text": "the song before this", "action": "previous_track"}
+{"text": "lock my screen", "action": "lock_screen"}
+{"text": "plese close the browser tab", "action": "close_tab"}
+{"text": "moot it", "action": "mute"}
+{"text": "play the next song", "action": "next_track"}
+{"text": "clothes that tab", "action": "close_tab"}
+{"text": "secure the screen now", "action": "lock_screen"}
+{"text": "exit this tab for me", "action": "close_tab"}
+{"text": "move the window left", "action": "move_window"}
+{"text": "alright give focus to the window", "action": "focus_window"}
+{"text": "one workspace back", "action": "previous_workspace"}
+{"text": "hey necks track", "action": "next_track"}
+{"text": "boot up steam", "action": "open_app"}
+{"text": "sift the window", "action": "move_window"}
+{"text": "swith to the next workspace for me", "action": "next_workspace"}
+{"text": "uh lock it right now", "action": "lock_screen"}
+{"text": "could you alright next tune", "action": "next_track"}
+{"text": "yeah necks workspace", "action": "next_workspace"}
+{"text": "bring up workspace one", "action": "switch_workspace"}
+{"text": "one work space back for me", "action": "previous_workspace"}
+{"text": "move to desktop one", "action": "switch_workspace"}
+{"text": "can you play the music for me", "action": "play_pause"}
+{"text": "enlarge the wndow", "action": "resize_window"}
+{"text": "yeah shut this tab", "action": "close_tab"}
+{"text": "alright turn the volume up", "action": "volume_up"}
+{"text": "unpause", "action": "play_pause"}
+{"text": "close out this tab", "action": "close_tab"}
+{"text": "go two the last workspace", "action": "previous_workspace"}
+{"text": "turn it up real quick", "action": "volume_up"}
+{"text": "go to the last workspace", "action": "previous_workspace"}
+{"text": "could you close the open tab", "action": "close_tab"}
+{"text": "i need you two flip to the next workspace", "action": "next_workspace"}
+{"text": "so move this to the left", "action": "move_window"}
+{"text": "could you yeah shut down this app", "action": "close_app"}
+{"text": "skip this song right now", "action": "next_track"}
+{"text": "hey kill the sound", "action": "mute"}
+{"text": "cloe this app", "action": "close_app"}
+{"text": "back one workspce", "action": "previous_workspace"}
+{"text": "yeah last song please", "action": "previous_track"}
+{"text": "raie the volume", "action": "volume_up"}
+{"text": "qieter", "action": "volume_down"}
+{"text": "one workspace over", "action": "next_workspace"}
+{"text": "could you move the window", "action": "move_window"}
+{"text": "so one workspace over", "action": "next_workspace"}
+{"text": "hey move the widow down", "action": "move_window"}
+{"text": "next track", "action": "next_track"}
+{"text": "send me to workspace nine", "action": "switch_workspace"}
+{"text": "exit this tab", "action": "close_tab"}
+{"text": "um start up the music player", "action": "open_app"}
+{"text": "um soften the sound", "action": "volume_down"}
+{"text": "clse the current tab", "action": "close_tab"}
+{"text": "would you one wokspace over", "action": "next_workspace"}
+{"text": "back a track for me", "action": "previous_track"}
+{"text": "quit the program thanks", "action": "close_app"}
+{"text": "um turn the volume up", "action": "volume_up"}
+{"text": "close tab", "action": "close_tab"}
+{"text": "can you open slack", "action": "open_app"}
+{"text": "so pause the video", "action": "play_pause"}
+{"text": "close the app", "action": "close_app"}
+{"text": "i need you to hit play", "action": "play_pause"}
+{"text": "could you launch blender", "action": "open_app"}
+{"text": "please move to the previous desktop", "action": "previous_workspace"}
+{"text": "would you shut down this app", "action": "close_app"}
+{"text": "can you back a track", "action": "previous_track"}
+{"text": "quit the program", "action": "close_app"}
+{"text": "no sound", "action": "mute"}
+{"text": "kill this app now", "action": "close_app"}
+{"text": "workspace three", "action": "switch_workspace"}
+{"text": "silece", "action": "mute"}
+{"text": "i need you to go to the next track", "action": "next_track"}
+{"text": "bring this to the front please", "action": "focus_window"}
+{"text": "please raise this window", "action": "focus_window"}
+{"text": "make it louder", "action": "volume_up"}
+{"text": "can you pump up the volume", "action": "volume_up"}
+{"text": "i want to um make it quieter", "action": "volume_down"}
+{"text": "please increase the volume", "action": "volume_up"}
+{"text": "hey make it smaller", "action": "resize_window"}
+{"text": "quit this application", "action": "close_app"}
+{"text": "go to workspace 7", "action": "switch_workspace"}
+{"text": "make this widow smaller", "action": "resize_window"}
+{"text": "could you lock it", "action": "lock_screen"}
+{"text": "could you hey boost the volume", "action": "volume_up"}
+{"text": "move to the next song", "action": "next_track"}
+{"text": "alright previous track", "action": "previous_track"}
+{"text": "okay pause", "action": "play_pause"}
+{"text": "i need you to hey push the window over", "action": "move_window"}
+{"text": "the song before this real quick", "action": "previous_track"}
+{"text": "please resize it", "action": "resize_window"}
+{"text": "kill this tab", "action": "close_tab"}
+{"text": "so make it bigger right now", "action": "resize_window"}
+{"text": "please move the window", "action": "move_window"}
+{"text": "yeah put me on workspace 5", "action": "switch_workspace"}
+{"text": "um volume up", "action": "volume_up"}
+{"text": "yeah go back a workspace", "action": "previous_workspace"}
+{"text": "uh enlarge the window thanks", "action": "resize_window"}
+{"text": "lock the session", "action": "lock_screen"}
+{"text": "i need you to make it bigger right now", "action": "resize_window"}
+{"text": "hey decrease the volume", "action": "volume_down"}
+{"text": "move it to the other side for me", "action": "move_window"}
+{"text": "um make the window wider", "action": "resize_window"}
+{"text": "i want to turn the volume up", "action": "volume_up"}
+{"text": "skip track", "action": "next_track"}
+{"text": "raise your hand if you agree", "action": "none"}
+{"text": "i need you to close the tab", "action": "close_tab"}
+{"text": "would you close this tab", "action": "close_tab"}
+{"text": "work space to the left", "action": "previous_workspace"}
+{"text": "alright skip track now", "action": "next_track"}
+{"text": "bring this two the front", "action": "focus_window"}
+{"text": "send an email to john", "action": "none"}
+{"text": "would you kill this app", "action": "close_app"}
+{"text": "hey play thanks", "action": "play_pause"}
+{"text": "can you crank it up", "action": "volume_up"}
+{"text": "toggle mute", "action": "mute"}
+{"text": "uh previous track", "action": "previous_track"}
+{"text": "resume playback", "action": "play_pause"}
+{"text": "turn it down real quick", "action": "volume_down"}
+{"text": "read me the news", "action": "none"}
+{"text": "i need you to close out this tab", "action": "close_tab"}
+{"text": "reposition the window", "action": "move_window"}
+{"text": "swtch to the previous workspace", "action": "previous_workspace"}
+{"text": "okay go to workspce four", "action": "switch_workspace"}
+{"text": "show workspace eight real quick", "action": "switch_workspace"}
+{"text": "turn it down please", "action": "volume_down"}
+{"text": "close this app", "action": "close_app"}
+{"text": "could you hey close the current tab right now", "action": "close_tab"}
+{"text": "make it smaller thanks", "action": "resize_window"}
+{"text": "okay go to the last wokspace", "action": "previous_workspace"}
+{"text": "focus here", "action": "focus_window"}
+{"text": "hey turn off the sound", "action": "mute"}
+{"text": "i want to resize the window", "action": "resize_window"}
+{"text": "pause the track", "action": "play_pause"}
+{"text": "who won the game last nigt", "action": "none"}
+{"text": "could you lock up the computer for me", "action": "lock_screen"}
+{"text": "kill this app", "action": "close_app"}
+{"text": "back a track now", "action": "previous_track"}
+{"text": "hey close the browser tab", "action": "close_tab"}
+{"text": "yeah bring this to the front please", "action": "focus_window"}
+{"text": "okay move the window up", "action": "move_window"}
+{"text": "i want to give focus to the window", "action": "focus_window"}
+{"text": "work space to the right", "action": "next_workspace"}
+{"text": "resize the window", "action": "resize_window"}
+{"text": "lower the volme", "action": "volume_down"}
+{"text": "i need you to exit this tab", "action": "close_tab"}
+{"text": "boost the volume real quick", "action": "volume_up"}
+{"text": "so go to the next workspace", "action": "next_workspace"}
+{"text": "decrease the voume", "action": "volume_down"}
+{"text": "go to the next track thanks", "action": "next_track"}
+{"text": "make it quieter real quick", "action": "volume_down"}
+{"text": "skip this one", "action": "next_track"}
+{"text": "desktop 3 please", "action": "switch_workspace"}
+{"text": "move the wndow to the right", "action": "move_window"}
+{"text": "can you switch to the previous workspace", "action": "previous_workspace"}
+{"text": "okay clothes the current tab", "action": "close_tab"}
+{"text": "how tall is mount everest", "action": "none"}
+{"text": "exit the aplication", "action": "close_app"}
+{"text": "make it bigger", "action": "resize_window"}
+{"text": "lock the machine for me", "action": "lock_screen"}
+{"text": "uh resume the music", "action": "play_pause"}
+{"text": "make the window wider please", "action": "resize_window"}
+{"text": "yeah forward a workspace", "action": "next_workspace"}
+{"text": "yeah a little louder", "action": "volume_up"}
+{"text": "decrease the volume", "action": "volume_down"}
+{"text": "lower the volume now", "action": "volume_down"}
+{"text": "quieer", "action": "volume_down"}
+{"text": "please sound off", "action": "mute"}
+{"text": "would you quit the program", "action": "close_app"}
+{"text": "so louder", "action": "volume_up"}
+{"text": "move the window up real quick", "action": "move_window"}
+{"text": "alright what time is it", "action": "none"}
+{"text": "so move to the next song", "action": "next_track"}
+{"text": "one worksace back", "action": "previous_workspace"}
+{"text": "clse this tab", "action": "close_tab"}
+{"text": "i want two go back a song please", "action": "previous_track"}
+{"text": "i want to play the next song", "action": "next_track"}
+{"text": "okay workspace 3 real quick", "action": "switch_workspace"}
+{"text": "uh expand this window", "action": "resize_window"}
+{"text": "go to the next workspace", "action": "next_workspace"}
+{"text": "would you so lock my pc", "action": "lock_screen"}
+{"text": "can you open spotify", "action": "open_app"}
+{"text": "flip two the next workspace", "action": "next_workspace"}
+{"text": "lock the frot door", "action": "none"}
+{"text": "alright toggle playback", "action": "play_pause"}
+{"text": "i want to next tune", "action": "next_track"}
+{"text": "close that tab thanks", "action": "close_tab"}
+{"text": "okay shut this tab", "action": "close_tab"}
+{"text": "advance to the next dektop", "action": "next_workspace"}
+{"text": "um move to desktop 3", "action": "switch_workspace"}
+{"text": "please go back one song right now", "action": "previous_track"}
+{"text": "could you fcus here", "action": "focus_window"}
+{"text": "can you lock the computer thanks", "action": "lock_screen"}
+{"text": "make it bigger for me", "action": "resize_window"}
+{"text": "so no soud", "action": "mute"}
+{"text": "would you close the current tab", "action": "close_tab"}
+{"text": "hey skip track", "action": "next_track"}
+{"text": "previous desktop", "action": "previous_workspace"}
+{"text": "would you bring this window to the front", "action": "focus_window"}
+{"text": "push the window over", "action": "move_window"}
+{"text": "move the window down real quick", "action": "move_window"}
+{"text": "i want to soten the sound", "action": "volume_down"}
+{"text": "mute it", "action": "mute"}
+{"text": "please make the window bigger", "action": "resize_window"}
+{"text": "please hey close the current tab", "action": "close_tab"}
+{"text": "switch two the previous workspace", "action": "previous_workspace"}
+{"text": "let's open the file manager", "action": "open_app"}
+{"text": "um previous workspace", "action": "previous_workspace"}
+{"text": "could you start the music", "action": "play_pause"}
+{"text": "previos trak", "action": "previous_track"}
+{"text": "mute right now", "action": "mute"}
+{"text": "next workspace please", "action": "next_workspace"}
+{"text": "please launch the file manager", "action": "open_app"}
+{"text": "bring this window to the front for me", "action": "focus_window"}
+{"text": "skip forward real quick", "action": "next_track"}
+{"text": "close this tab", "action": "close_tab"}
+{"text": "would you prvious trak", "action": "previous_track"}
+{"text": "i want to pause the video", "action": "play_pause"}
+{"text": "i want to last song right now", "action": "previous_track"}
+{"text": "shift the window thanks", "action": "move_window"}
+{"text": "could you the workspace before this", "action": "previous_workspace"}
+{"text": "kill the sound", "action": "mute"}
+{"text": "previous trak now", "action": "previous_track"}
+{"text": "yeah previous workspace please", "action": "previous_workspace"}
+{"text": "i want to uh go to workspace six", "action": "switch_workspace"}
+{"text": "start the music player", "action": "open_app"}
+{"text": "alright move to the next desktop", "action": "next_workspace"}
+{"text": "replay the previous song now", "action": "previous_track"}
+{"text": "play the song", "action": "play_pause"}
+{"text": "play the song right now", "action": "play_pause"}
+{"text": "put focus on the widow", "action": "focus_window"}
+{"text": "give focs to the window", "action": "focus_window"}
+{"text": "alright pump up the volume", "action": "volume_up"}
+{"text": "move this window", "action": "move_window"}
+{"text": "play the music thanks", "action": "play_pause"}
+{"text": "next trak", "action": "next_track"}
+{"text": "move to desktop 2", "action": "switch_workspace"}
+{"text": "could you skip this one", "action": "next_track"}
+{"text": "would you last song", "action": "previous_track"}
+{"text": "sceen lock", "action": "lock_screen"}
+{"text": "um close this app", "action": "close_app"}
+{"text": "please uh shut this app", "action": "close_app"}
+{"text": "would you make the window wider", "action": "resize_window"}
+{"text": "alright move the window to the right", "action": "move_window"}
+{"text": "give focus two the window", "action": "focus_window"}
+{"text": "paws the video", "action": "play_pause"}
+{"text": "close the current app real quick", "action": "close_app"}
+{"text": "i need you to a little louder", "action": "volume_up"}
+{"text": "moot", "action": "mute"}
+{"text": "close the current tab", "action": "close_tab"}
+{"text": "go back a song", "action": "previous_track"}
+{"text": "epand this window", "action": "resize_window"}
+{"text": "volume down for me", "action": "volume_down"}
+{"text": "open up the file manager now", "action": "open_app"}
+{"text": "could you next workspace", "action": "next_workspace"}
+{"text": "give me spotify", "action": "open_app"}
+{"text": "screen lock", "action": "lock_screen"}
+{"text": "um resize the window real quick", "action": "resize_window"}
+{"text": "alright bring this window to the front", "action": "focus_window"}
+{"text": "get the terminal going", "action": "open_app"}
+{"text": "a litte louder", "action": "volume_up"}
+{"text": "alright move the window left", "action": "move_window"}
+{"text": "shrink the window", "action": "resize_window"}
+{"text": "start steam", "action": "open_app"}
+{"text": "please turn it down a bit", "action": "volume_down"}
+{"text": "make this window smaller", "action": "resize_window"}
+{"text": "could you launch chrome thanks", "action": "open_app"}
+{"text": "bring up chrome", "action": "open_app"}
+{"text": "okay put focus on the window", "action": "focus_window"}
+{"text": "alright go back a workspace", "action": "previous_workspace"}
+{"text": "close the open tab", "action": "close_tab"}
+{"text": "close this program real quick", "action": "close_app"}
+{"text": "show workspace nine real quick", "action": "switch_workspace"}
+{"text": "desktop seven please for me", "action": "switch_workspace"}
+{"text": "toggle mute for me", "action": "mute"}
+{"text": "would you mute the audio", "action": "mute"}
+{"text": "make this window smaller thanks", "action": "resize_window"}
+{"text": "start the music", "action": "play_pause"}
+{"text": "please advance to the next desktop for me", "action": "next_workspace"}
+{"text": "volume up please", "action": "volume_up"}
+{"text": "please one workspace over please", "action": "next_workspace"}
+{"text": "i want to make it loudr", "action": "volume_up"}
+{"text": "would you move the window up", "action": "move_window"}
+{"text": "uh close this program", "action": "close_app"}
+{"text": "go back a workspace", "action": "previous_workspace"}
+{"text": "go to the necks track", "action": "next_track"}
+{"text": "hey move the window left", "action": "move_window"}
+{"text": "unmte", "action": "mute"}
+{"text": "so back one workspae", "action": "previous_workspace"}
+{"text": "i want to close this window", "action": "close_app"}
+{"text": "yeah turn it down", "action": "volume_down"}
+{"text": "replay the previous song", "action": "previous_track"}
+{"text": "start the car", "action": "none"}
+{"text": "play the track", "action": "play_pause"}
+{"text": "shrnk the window", "action": "resize_window"}
+{"text": "um close the application", "action": "close_app"}
+{"text": "hey decrase the volume", "action": "volume_down"}
+{"text": "okay turn the volume down", "action": "volume_down"}
+{"text": "um go back one song", "action": "previous_track"}
+{"text": "could you um reposition the window", "action": "move_window"}
+{"text": "bring the volume down", "action": "volume_down"}
+{"text": "mute it real quick", "action": "mute"}
+{"text": "make it biger", "action": "resize_window"}
+{"text": "yeah silence real quick", "action": "mute"}
+{"text": "please um mute it", "action": "mute"}
+{"text": "please okay lock my pc", "action": "lock_screen"}
+{"text": "woud you crank it up", "action": "volume_up"}
+{"text": "move the window", "action": "move_window"}
+{"text": "okay loc the machne", "action": "lock_screen"}
+{"text": "uh send me to workpace 2", "action": "switch_workspace"}
+{"text": "pease make this window smaller", "action": "resize_window"}
+{"text": "back one worksace", "action": "previous_workspace"}
+{"text": "make it louder now", "action": "volume_up"}
+{"text": "decrase the volume", "action": "volume_down"}
+{"text": "close this program", "action": "close_app"}
+{"text": "focus on this window", "action": "focus_window"}
+{"text": "alright exit this tab", "action": "close_tab"}
+{"text": "next tune for me", "action": "next_track"}
+{"text": "i need you two lock my pc", "action": "lock_screen"}
+{"text": "lock my pc", "action": "lock_screen"}
+{"text": "can you raise this window", "action": "focus_window"}
+{"text": "let's open steam", "action": "open_app"}
+{"text": "i need you to pause it", "action": "play_pause"}
+{"text": "please hit play", "action": "play_pause"}
+{"text": "i want to open the browser", "action": "open_app"}
+{"text": "okay lock it", "action": "lock_screen"}
+{"text": "so lock up the computer", "action": "lock_screen"}
+{"text": "reposition the windw", "action": "move_window"}
+{"text": "could you launch dicord", "action": "open_app"}
+{"text": "yeah lock my screen", "action": "lock_screen"}
+{"text": "can you okay screen lock", "action": "lock_screen"}
+{"text": "go to the last workspace for me", "action": "previous_workspace"}
+{"text": "um shut this tab", "action": "close_tab"}
+{"text": "i want to give me discord", "action": "open_app"}
+{"text": "please one workspace over", "action": "next_workspace"}
+{"text": "would you uh shrink the window right now", "action": "resize_window"}
+{"text": "what's on my calendr", "action": "none"}
+{"text": "replay the previous song real quick", "action": "previous_track"}
+{"text": "remind me to call mom", "action": "none"}
+{"text": "lock the machine", "action": "lock_screen"}
+{"text": "lock the front door", "action": "none"}
+{"text": "coud you next track", "action": "next_track"}
+{"text": "can you play the tack", "action": "play_pause"}
+{"text": "pause the video", "action": "play_pause"}
+{"text": "can you jump to workspace 6", "action": "switch_workspace"}
+{"text": "could you go two the next workspace", "action": "next_workspace"}
+{"text": "go to the necks workspace real quick", "action": "next_workspace"}
+{"text": "hey lock my pc", "action": "lock_screen"}
+{"text": "would you screen lock", "action": "lock_screen"}
+{"text": "okay pause the trak", "action": "play_pause"}
+{"text": "mute the sond", "action": "mute"}
+{"text": "let's open vs code", "action": "open_app"}
+{"text": "could you shrink the window for me", "action": "resize_window"}
+{"text": "okay send an email two john", "action": "none"}
+{"text": "hey raise your hand if you agree", "action": "none"}
+{"text": "set an alarm for 7 am", "action": "none"}
+{"text": "uh close the current tab", "action": "close_tab"}
+{"text": "i need you to grow the window", "action": "resize_window"}
+{"text": "turn it down a bit", "action": "volume_down"}
+{"text": "play it for me", "action": "play_pause"}
+{"text": "fcus the window", "action": "focus_window"}
+{"text": "alright move this to the left please", "action": "move_window"}
+{"text": "alright make it smaller", "action": "resize_window"}
+{"text": "switch seats with me", "action": "none"}
+{"text": "yeah crank it up please", "action": "volume_up"}
+{"text": "alright skip this one", "action": "next_track"}
+{"text": "bump the volume", "action": "volume_up"}
+{"text": "please launch firefox", "action": "open_app"}
+{"text": "can you okay the song before this", "action": "previous_track"}
+{"text": "yeah shut down this app", "action": "close_app"}
+{"text": "pause the tack", "action": "play_pause"}
+{"text": "um close that tab", "action": "close_tab"}
+{"text": "next workspace", "action": "next_workspace"}
+{"text": "boost the voume", "action": "volume_up"}
+{"text": "close this window", "action": "close_app"}
+{"text": "sart blender please", "action": "open_app"}
+{"text": "last song", "action": "previous_track"}
+{"text": "i need you to so the workspace before this now", "action": "previous_workspace"}
+{"text": "okay make it bigger", "action": "resize_window"}
+{"text": "i want to go back one song", "action": "previous_track"}
+{"text": "close the tab", "action": "close_tab"}
+{"text": "go two the next workspace", "action": "next_workspace"}
+{"text": "i want to pause the music", "action": "play_pause"}
+{"text": "focus the active window", "action": "focus_window"}
+{"text": "hey mute the sound", "action": "mute"}
+{"text": "switch to the next workspace", "action": "next_workspace"}
+{"text": "lock the machine right now", "action": "lock_screen"}
+{"text": "um close this window", "action": "close_app"}
+{"text": "play something next", "action": "next_track"}
+{"text": "bring this to the font", "action": "focus_window"}
+{"text": "bump the volume thanks", "action": "volume_up"}
+{"text": "open up blender", "action": "open_app"}
+{"text": "i need you two lock my screen", "action": "lock_screen"}
+{"text": "hey resume playback", "action": "play_pause"}
+{"text": "can you a little louder", "action": "volume_up"}
+{"text": "hey volume down", "action": "volume_down"}
+{"text": "could you close the tab", "action": "close_tab"}
+{"text": "toggle playback", "action": "play_pause"}
+{"text": "please switch to workspace nine", "action": "switch_workspace"}
+{"text": "i want to mute the audio", "action": "mute"}
+{"text": "yeah jump to workspace seven", "action": "switch_workspace"}
+{"text": "what's two plus two", "action": "none"}
+{"text": "so mute the audio", "action": "mute"}
+{"text": "open up the browser", "action": "open_app"}
+{"text": "run the file manager", "action": "open_app"}
+{"text": "please okay unpause", "action": "play_pause"}
+{"text": "um flip to workspace 6", "action": "switch_workspace"}
+{"text": "go to desktop 6", "action": "switch_workspace"}
+{"text": "forward a workspace", "action": "next_workspace"}
+{"text": "the work space before this", "action": "previous_workspace"}
+{"text": "clothes the application", "action": "close_app"}
+{"text": "i need you to one workspace back", "action": "previous_workspace"}
+{"text": "um switch two workspace 3", "action": "switch_workspace"}
+{"text": "uh next song", "action": "next_track"}
+{"text": "please lock my screen", "action": "lock_screen"}
+{"text": "i need you to lower the volume", "action": "volume_down"}
+{"text": "hey shut down this app", "action": "close_app"}
+{"text": "i want to turn it down", "action": "volume_down"}
+{"text": "shut this app", "action": "close_app"}
+{"text": "open a bank account", "action": "none"}
+{"text": "quieter", "action": "volume_down"}
+{"text": "would you mute it", "action": "mute"}
+{"text": "yeah open up kitty", "action": "open_app"}
+{"text": "can you okay restart the previous track", "action": "previous_track"}
+{"text": "mute the sound for me", "action": "mute"}
+{"text": "no soud", "action": "mute"}
+{"text": "i need you to decrease the volume", "action": "volume_down"}
+{"text": "i need you to make it quieter", "action": "volume_down"}
+{"text": "please focus on this window", "action": "focus_window"}
+{"text": "turn it up a bit", "action": "volume_up"}
+{"text": "turn off the sound", "action": "mute"}
+{"text": "previous song", "action": "previous_track"}
+{"text": "would you show workspace 6", "action": "switch_workspace"}
+{"text": "skip this song", "action": "next_track"}
+{"text": "can you start the muic", "action": "play_pause"}
+{"text": "okay play it", "action": "play_pause"}
+{"text": "next tune now", "action": "next_track"}
+{"text": "i want to switch to the next workspace", "action": "next_workspace"}
+{"text": "give me obsidian right now", "action": "open_app"}
+{"text": "soud off", "action": "mute"}
+{"text": "yeah go to workspace 2", "action": "switch_workspace"}
+{"text": "take me to workspace five", "action": "switch_workspace"}
+{"text": "can you make it quieter", "action": "volume_down"}
+{"text": "previous desk top", "action": "previous_workspace"}
+{"text": "the song before this right now", "action": "previous_track"}
+{"text": "previous song now", "action": "previous_track"}
+{"text": "raise the volume", "action": "volume_up"}
+{"text": "i need you to alright cloe this tab", "action": "close_tab"}
+{"text": "please move to desktop 1", "action": "switch_workspace"}
+{"text": "um replay the previous song", "action": "previous_track"}
+{"text": "i want to search for pasta recipes", "action": "none"}
+{"text": "i need you to uh exit the application", "action": "close_app"}
+{"text": "i want two turn it up a bit right now", "action": "volume_up"}
+{"text": "could you shut down this app", "action": "close_app"}
+{"text": "restart the previous track", "action": "previous_track"}
+{"text": "um close the current tab now", "action": "close_tab"}
+{"text": "um next song", "action": "next_track"}
+{"text": "close the application", "action": "close_app"}
+{"text": "i want to so raise this window", "action": "focus_window"}
+{"text": "alright skip forward for me", "action": "next_track"}
+{"text": "alright make it louder", "action": "volume_up"}
+{"text": "i want to mute", "action": "mute"}
+{"text": "alright one workspace over", "action": "next_workspace"}
+{"text": "go back a song thanks", "action": "previous_track"}
+{"text": "lock the screen", "action": "lock_screen"}
+{"text": "cut the sound real quick", "action": "mute"}
+{"text": "okay skip this song thanks", "action": "next_track"}
+{"text": "play it", "action": "play_pause"}
+{"text": "move the window two the right", "action": "move_window"}
+{"text": "focus on your homework", "action": "none"}
+{"text": "i want to okay lock up the computer", "action": "lock_screen"}
+{"text": "please workspace to the left", "action": "previous_workspace"}
+{"text": "i want to turn the volume down", "action": "volume_down"}
+{"text": "give focus to the window", "action": "focus_window"}
+{"text": "workspace 6 now", "action": "switch_workspace"}
+{"text": "cose the window", "action": "close_app"}
+{"text": "move this winow real quick", "action": "move_window"}
+{"text": "i want to put focus on the window", "action": "focus_window"}
+{"text": "back a track please", "action": "previous_track"}
+{"text": "um pull up the browser", "action": "open_app"}
+{"text": "skip forwad", "action": "next_track"}
+{"text": "move two the next song now", "action": "next_track"}
+{"text": "so move it to the other side", "action": "move_window"}
+{"text": "back one workspace", "action": "previous_workspace"}
+{"text": "um cut the sound", "action": "mute"}
+{"text": "would you resize the window", "action": "resize_window"}
+{"text": "could you raise the volume", "action": "volume_up"}
+{"text": "next track now", "action": "next_track"}
+{"text": "i need you to previous desktop", "action": "previous_workspace"}
+{"text": "close this pogram", "action": "close_app"}
+{"text": "necks workspace", "action": "next_workspace"}
+{"text": "bring up workspace 4", "action": "switch_workspace"}
+{"text": "um focus here", "action": "focus_window"}
+{"text": "uh kill this tab", "action": "close_tab"}
+{"text": "alright crank it up", "action": "volume_up"}
+{"text": "can you prvious workspace", "action": "previous_workspace"}
+{"text": "hey turn off the soud", "action": "mute"}
+{"text": "take me to workspace 5 please", "action": "switch_workspace"}
+{"text": "previous track", "action": "previous_track"}
+{"text": "turn the volume down", "action": "volume_down"}
+{"text": "i want to make this window smaller", "action": "resize_window"}
+{"text": "could you launch the browser", "action": "open_app"}
+{"text": "coud you yeah focus on this window", "action": "focus_window"}
+{"text": "workspace to the right right now", "action": "next_workspace"}
+{"text": "okay a little louder for me", "action": "volume_up"}
+{"text": "move the window up", "action": "move_window"}
+{"text": "hey lower the voume", "action": "volume_down"}
+{"text": "hey back one workspace", "action": "previous_workspace"}
+{"text": "a little quieter", "action": "volume_down"}
+{"text": "moot the sound", "action": "mute"}
+{"text": "get obsidian going", "action": "open_app"}
+{"text": "secure the screen real quick", "action": "lock_screen"}
+{"text": "um skip this one", "action": "next_track"}
+{"text": "please quietr", "action": "volume_down"}
+{"text": "alright pevious work space", "action": "previous_workspace"}
+{"text": "pull up vs code real quick", "action": "open_app"}
+{"text": "turn it up", "action": "volume_up"}
+{"text": "yeah kill the sound", "action": "mute"}
+{"text": "back one workspace now", "action": "previous_workspace"}
+{"text": "yeah pull up blender", "action": "open_app"}
+{"text": "resie it", "action": "resize_window"}
+{"text": "turn off the sound please", "action": "mute"}
+{"text": "would you lock the computer", "action": "lock_screen"}
+{"text": "uh open chrome", "action": "open_app"}
+{"text": "could you uh focus on this window thanks", "action": "focus_window"}
+{"text": "launch slack", "action": "open_app"}
+{"text": "mute", "action": "mute"}
+{"text": "please replay the previous song", "action": "previous_track"}
+{"text": "can you move the window up", "action": "move_window"}
+{"text": "i want to shift the window", "action": "move_window"}
+{"text": "shrink the window please", "action": "resize_window"}
+{"text": "workspace to the left right now", "action": "previous_workspace"}
+{"text": "make the window bigger right now", "action": "resize_window"}
+{"text": "go to the next track", "action": "next_track"}

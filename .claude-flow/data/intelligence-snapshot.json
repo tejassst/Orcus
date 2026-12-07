@@ -1,0 +1,224 @@
+[
+  {
+    "timestamp": 1794169188149,
+    "nodes": 3,
+    "edges": 0,
+    "pageRankSum": 1,
+    "confidences": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "accessCounts": [
+      0,
+      0,
+      0
+    ],
+    "topPatterns": [
+      {
+        "id": "mem-MEMORY----running-the-web-app--runnin-0",
+        "summary": "- [running-the-web-app](running-the-web-app.md) — How to run",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-laya-is-classification-model-----0",
+        "summary": "---",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-running-the-web-app-----0",
+        "summary": "---",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1794169289702,
+    "nodes": 3,
+    "edges": 0,
+    "pageRankSum": 1,
+    "confidences": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "accessCounts": [
+      0,
+      0,
+      0
+    ],
+    "topPatterns": [
+      {
+        "id": "mem-MEMORY----running-the-web-app--runnin-0",
+        "summary": "- [running-the-web-app](running-the-web-app.md) — How to run",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-laya-is-classification-model-----0",
+        "summary": "---",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-running-the-web-app-----0",
+        "summary": "---",
+        "confidence": 0.5,
+        "pageRank": 0.3333333333333333,
+        "accessCount": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1794260085357,
+    "nodes": 4,
+    "edges": 0,
+    "pageRankSum": 1,
+    "confidences": [
+      0.495,
+      0.495,
+      0.495,
+      0.5
+    ],
+    "accessCounts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "topPatterns": [
+      {
+        "id": "insight-1794260085354-vxcl",
+        "summary": "Frequently edited: controller.py (4x)",
+        "confidence": 0.5,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-MEMORY----running-the-web-app--runnin-0",
+        "summary": "- [running-the-web-app](running-the-web-app.md) — How to run",
+        "confidence": 0.495,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-laya-is-classification-model-----0",
+        "summary": "---",
+        "confidence": 0.495,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-running-the-web-app-----0",
+        "summary": "---",
+        "confidence": 0.495,
+        "pageRank": 0.25,
+        "accessCount": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1795900523773,
+    "nodes": 4,
+    "edges": 0,
+    "pageRankSum": 1,
+    "confidences": [
+      0.4,
+      0.4,
+      0.4,
+      0.41000000000000003
+    ],
+    "accessCounts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "topPatterns": [
+      {
+        "id": "insight-1794260085354-vxcl",
+        "summary": "Frequently edited: controller.py (4x)",
+        "confidence": 0.41000000000000003,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-MEMORY----running-the-web-app--runnin-0",
+        "summary": "- [running-the-web-app](running-the-web-app.md) — How to run",
+        "confidence": 0.4,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-laya-is-classification-model-----0",
+        "summary": "---",
+        "confidence": 0.4,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-running-the-web-app-----0",
+        "summary": "---",
+        "confidence": 0.4,
+        "pageRank": 0.25,
+        "accessCount": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1795904540262,
+    "nodes": 4,
+    "edges": 0,
+    "pageRankSum": 1,
+    "confidences": [
+      0.30000000000000004,
+      0.30000000000000004,
+      0.30000000000000004,
+      0.31500000000000006
+    ],
+    "accessCounts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "topPatterns": [
+      {
+        "id": "insight-1794260085354-vxcl",
+        "summary": "Frequently edited: controller.py (4x)",
+        "confidence": 0.31500000000000006,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-MEMORY----running-the-web-app--runnin-0",
+        "summary": "- [running-the-web-app](running-the-web-app.md) — How to run",
+        "confidence": 0.30000000000000004,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-laya-is-classification-model-----0",
+        "summary": "---",
+        "confidence": 0.30000000000000004,
+        "pageRank": 0.25,
+        "accessCount": 0
+      },
+      {
+        "id": "mem-running-the-web-app-----0",
+        "summary": "---",
+        "confidence": 0.30000000000000004,
+        "pageRank": 0.25,
+        "accessCount": 0
+      }
+    ]
+  }
+]

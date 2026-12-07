@@ -1,0 +1,14 @@
+{
+  "id": "session-1794169187453",
+  "startedAt": "2026-11-08T20:19:47.453Z",
+  "cwd": "/home/tejast/Documents/Projects/Controtal",
+  "context": {},
+  "metrics": {
+    "edits": 0,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  },
+  "endedAt": "2026-11-08T20:19:48.151Z",
+  "duration": 698
+}

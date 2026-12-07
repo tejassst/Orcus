@@ -55,7 +55,9 @@
       }
       alwaysOn = result.active;
       hint.textContent = alwaysOn
-        ? `say "${result.wake_word || "orcus"}" followed by a command`
+        ? (result.always_active
+            ? "always listening — just say a command (no wake word)"
+            : `say "${result.wake_word || "omega"}" followed by a command`)
         : "always-on voice stopped";
     } catch (error) {
       hint.textContent = error.message;
@@ -69,7 +71,9 @@
     try {
       const result = await (await fetch("/api/voice/always-on")).json();
       alwaysOn = result.active;
-      if (alwaysOn) hint.textContent = `say "${result.wake_word}" followed by a command`;
+      if (alwaysOn) hint.textContent = result.always_active
+        ? "always listening — just say a command (no wake word)"
+        : `say "${result.wake_word}" followed by a command`;
       else if (result.error) hint.textContent = result.error;
       paint();
     } catch {

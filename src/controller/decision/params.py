@@ -25,7 +25,8 @@ def extract_workspace(text: str) -> int | None:
     return None
 
 
-# Spoken names -> launchable app. Extend as needed / move to config later.
+# Spoken generic names -> app. Specific names ("google chrome", "vs code") are
+# passed through whole and matched against installed apps by the OS adapter.
 _APP_ALIASES = {
     "browser": "firefox",
     "web browser": "firefox",
@@ -36,11 +37,17 @@ _APP_ALIASES = {
     "music player": "spotify",
     "editor": "code",
     "code editor": "code",
+    "vs code": "code",
+    "vscode": "code",
+    "visual studio code": "code",
 }
 _APP_STOPWORDS = {
     "open", "launch", "start", "run", "fire", "up", "bring", "get", "going",
     "please", "can", "you", "my", "the", "a", "an", "some", "for", "me",
+    "now", "app", "application",
 }
+# Enough words for "visual studio code"; the adapter trims trailing extras.
+_APP_MAX_WORDS = 3
 
 
 def extract_app(text: str) -> str | None:
@@ -50,11 +57,11 @@ def extract_app(text: str) -> str | None:
     words = [w for w in re.findall(r"[a-z0-9+-]+", clause) if w not in _APP_STOPWORDS]
     if not words:
         return None
-    name = " ".join(words[:2])
-    if name in _APP_ALIASES:
-        return _APP_ALIASES[name]
-    # Fall back to the first content word (handles "firefox now" -> "firefox").
-    return _APP_ALIASES.get(words[0], words[0])
+    for end in range(min(len(words), _APP_MAX_WORDS), 0, -1):
+        alias = _APP_ALIASES.get(" ".join(words[:end]))
+        if alias:
+            return alias
+    return " ".join(words[:_APP_MAX_WORDS])
 
 
 def extract_parameters(action: str, text: str) -> dict:

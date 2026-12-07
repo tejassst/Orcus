@@ -13,13 +13,15 @@ from typing import Callable
 from controller.actions.registry import LINUX
 from controller.decision.schemas import Intent
 from controller.os.base import ExecutionResult, OSController
+from controller.os.linux.apps import AppIndex
 
 # A runner takes an argv list and returns (returncode, stderr_text).
 Runner = Callable[[list[str]], "tuple[int, str]"]
 
 
 def _subprocess_runner(argv: list[str]) -> tuple[int, str]:
-    proc = subprocess.run(argv, capture_output=True, text=True)
+    # New session: launched apps must not receive the dashboard's Ctrl+C.
+    proc = subprocess.run(argv, capture_output=True, text=True, start_new_session=True)
     return proc.returncode, proc.stderr.strip()
 
 
@@ -39,12 +41,15 @@ def _normalize_url(url: str) -> str:
 class LinuxController(OSController):
     platform = LINUX
 
-    def __init__(self, runner: Runner | None = None):
+    def __init__(self, runner: Runner | None = None, apps: AppIndex | None = None):
         self._run = runner or _subprocess_runner
+        self._apps = apps or AppIndex()
         # action -> handler(params) -> argv. Only actions present here are
         # supported by this adapter; the rest report "unsupported".
         self._handlers: dict[str, Callable[[dict], list[str]]] = {
-            "open_app": lambda p: ["hyprctl", "dispatch", "exec", p["application"]],
+            # Launch only an installed desktop entry, via argv. Never
+            # `hyprctl dispatch exec`, which would run the name through a shell.
+            "open_app": self._open_app,
             "switch_workspace": lambda p: ["hyprctl", "dispatch", "workspace", str(p["workspace"])],
             "next_workspace": lambda p: ["hyprctl", "dispatch", "workspace", "+1"],
             "previous_workspace": lambda p: ["hyprctl", "dispatch", "workspace", "-1"],
@@ -60,6 +65,9 @@ class LinuxController(OSController):
             "previous_track": lambda p: ["playerctl", "previous"],
             "lock_screen": lambda p: ["loginctl", "lock-session"],
             "close_app": lambda p: ["hyprctl", "dispatch", "killactive"],
+            # Ctrl+W to the active window closes the current browser tab (works in
+            # any app that binds Ctrl+W, which is every major browser).
+            "close_tab": lambda p: ["hyprctl", "dispatch", "sendshortcut", "CTRL,W,activewindow"],
             "focus_window": lambda p: ["hyprctl", "dispatch", "cyclenext"],
             "move_window": lambda p: [
                 # swapwindow visibly swaps with the tiled neighbor; movewindow
@@ -75,6 +83,12 @@ class LinuxController(OSController):
             "open_url": lambda p: ["xdg-open", _normalize_url(p["url"])],
         }
 
+    def _open_app(self, params: dict) -> list[str]:
+        desktop_id = self._apps.resolve(params["application"])
+        if desktop_id is None:
+            raise LookupError(f"no installed application matches '{params['application']}'")
+        return ["gtk-launch", desktop_id]
+
     def execute(self, intent: Intent) -> ExecutionResult:
         handler = self._handlers.get(intent.action)
         if handler is None:
@@ -86,6 +100,8 @@ class LinuxController(OSController):
             argv = handler(intent.parameters)
         except KeyError as e:
             return ExecutionResult(status="error", detail=f"missing parameter: {e}")
+        except LookupError as e:
+            return ExecutionResult(status="error", detail=str(e))
 
         code, err = self._run(argv)
         if code == 0:

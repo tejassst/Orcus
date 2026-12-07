@@ -385,6 +385,16 @@ body.modal-open { overflow: hidden; }
   border: 0; font-weight: 700;
 }
 .btn-primary:disabled { opacity: .55; cursor: wait; }
+/* Sites modal: add form + name/url/action rows */
+.site-add { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.5fr) auto; gap: .6rem; margin-bottom: .8rem; }
+#siteList .mapping-row { grid-template-columns: minmax(110px, .8fr) minmax(160px, 1.6fr) auto; }
+.site-url { color: var(--cyan); font-size: .8rem; overflow-wrap: anywhere; }
+.site-tag { color: var(--dim); font-size: .72rem; text-align: right; }
+.site-del { cursor: pointer; padding: .4rem .7rem; font-size: .78rem; }
+@media (max-width: 680px) {
+  .site-add { grid-template-columns: 1fr; }
+  #siteList .mapping-row { grid-template-columns: 1fr; gap: .5rem; }
+}
 .confirm-modal { max-width: 560px; }
 .confirm-modal h2 { margin: 0; font-size: 1.5rem; }
 .confirm-actions { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1rem; }

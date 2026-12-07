@@ -259,6 +259,11 @@ class AlwaysOnVoiceInput(InputSource):
     to STT when the local RMS check detects silence. A command can be spoken as
     ``"Orcus volume up"`` or in two steps: ``"Orcus"`` followed by the command
     within ``activation_timeout`` seconds.
+
+    With ``always_active=True`` the wake phrase is skipped entirely: every
+    transcribed chunk is treated as a command. Convenient, but noisier — any
+    speech STT picks up becomes a command, so it leans on Laya's ``none`` abstain
+    and the confidence gate to reject junk. Prefer the wake word for reliability.
     """
 
     def __init__(
@@ -266,18 +271,22 @@ class AlwaysOnVoiceInput(InputSource):
         recognizer,
         *,
         wake_phrases: tuple[str, ...] = ("omega", "hey omega"),
-        chunk_seconds: float = 4.0,  # fit "computer <command>" in one window
+        chunk_seconds: float = 4.0,  # fit "omega <command>" in one window
         activation_timeout: float = 8.0,
+        always_active: bool = False,
         on_status=None,
     ):
         if chunk_seconds <= 0:
             raise ValueError("chunk_seconds must be positive")
-        if not wake_phrases or any(not phrase.strip() for phrase in wake_phrases):
+        if not always_active and (
+            not wake_phrases or any(not phrase.strip() for phrase in wake_phrases)
+        ):
             raise ValueError("wake_phrases must contain non-empty phrases")
         self.recognizer = recognizer
         self.wake_phrases = tuple(phrase.strip().lower() for phrase in wake_phrases)
         self.chunk_seconds = chunk_seconds
         self.activation_timeout = activation_timeout
+        self.always_active = always_active
         self.on_status = on_status or (lambda _message: None)
         self._running = False
         self._active_until = 0.0
@@ -313,7 +322,10 @@ class AlwaysOnVoiceInput(InputSource):
 
     def events(self) -> Iterator[Event]:
         self._running = True
-        self.on_status(f"always-on listening; say {self.wake_phrases[0]!r}")
+        if self.always_active:
+            self.on_status("always-on listening; no wake word (every phrase is a command)")
+        else:
+            self.on_status(f"always-on listening; say {self.wake_phrases[0]!r}")
         while self._running:
             try:
                 text = self.recognizer.listen_chunk(self.chunk_seconds).strip()
@@ -322,6 +334,13 @@ class AlwaysOnVoiceInput(InputSource):
                 time.sleep(0.5)
                 continue
             if not text:
+                continue
+
+            # No wake word: treat every transcribed chunk as a command. Laya's
+            # 'none' abstain + the confidence gate are the only junk filters.
+            if self.always_active:
+                self.on_status(f"heard command: {text!r}")
+                yield VoiceEvent(text=text)
                 continue
 
             now = time.monotonic()

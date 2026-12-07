@@ -149,6 +149,40 @@ def evaluate(model, cache, device, temperature=1.0):
     return correct / len(cache), sum(confs) / len(confs)
 
 
+def confusion_report(model, cache, options, device, temperature=1.0):
+    """Per-class accuracy + the top confused (true -> pred) pairs. Shows WHICH
+    actions the model mixes up, not just the aggregate accuracy."""
+    n = len(options)
+    conf = [[0] * n for _ in range(n)]  # conf[true][pred]
+    model.eval()
+    with torch.no_grad():
+        for i in range(0, len(cache), 32):
+            batch = cache[i:i + 32]
+            logits = head_logits(model, batch, device) / temperature
+            pred = logits.argmax(-1)
+            for j, b in enumerate(batch):
+                conf[b["label"]][int(pred[j])] += 1
+
+    print("per-class accuracy:")
+    for t, name in enumerate(options):
+        total = sum(conf[t])
+        if not total:
+            continue
+        acc = conf[t][t] / total
+        print(f"  {name:20} {acc:.2f}  (n={total})")
+
+    pairs = [
+        (conf[t][p], options[t], options[p])
+        for t in range(n) for p in range(n)
+        if t != p and conf[t][p]
+    ]
+    pairs.sort(reverse=True)
+    if pairs:
+        print("top confusions (true -> pred):")
+        for count, true, pred in pairs[:8]:
+            print(f"  {true:20} -> {pred:20} {count}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default=None, help="cuda | mps | cpu (default: auto)")
@@ -194,7 +228,11 @@ def main():
     base_acc, base_conf = evaluate(model, eval_cache, device)
     print(f"BEFORE  eval acc={base_acc:.3f}  mean-conf(correct)={base_conf:.3f}")
 
+    import copy
     import random
+
+    # Keep the best-eval head, not the last epoch's — the final epoch can overfit.
+    best_acc, best_state, best_epoch = base_acc, None, 0
     for epoch in range(args.epochs):
         model.train()
         random.shuffle(train_cache)
@@ -208,10 +246,24 @@ def main():
             loss.backward()
             opt.step()
             total += float(loss) * len(batch)
+        acc, conf = evaluate(model, eval_cache, device)
+        if acc >= best_acc:
+            best_acc, best_epoch = acc, epoch + 1
+            # Snapshot only trainable (head) params — encoder is frozen.
+            best_state = copy.deepcopy(
+                {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad}
+            )
         if (epoch + 1) % 5 == 0 or epoch == 0:
-            acc, conf = evaluate(model, eval_cache, device)
             print(f"epoch {epoch+1:3d}  loss={total/len(train_cache):.4f}  "
                   f"eval acc={acc:.3f}  conf={conf:.3f}", flush=True)
+
+    # Restore the best-eval head before calibration + save.
+    if best_state is not None:
+        with torch.no_grad():
+            params = dict(model.named_parameters())
+            for name, val in best_state.items():
+                params[name].copy_(val.to(device))
+        print(f"restored best-eval head from epoch {best_epoch} (acc={best_acc:.3f})")
 
     # Fit temperature on eval logits.
     model.eval()
@@ -226,6 +278,7 @@ def main():
     T = fit_temperature(logits_cat, labels_cat)
     acc, conf = evaluate(model, eval_cache, device, temperature=T)
     print(f"AFTER   eval acc={acc:.3f}  conf={conf:.3f}  (T={T:.3f})")
+    confusion_report(model, eval_cache, options, device, temperature=T)
 
     save_checkpoint(model, agent.cfg, len(options), T)
     print(f"saved fine-tuned checkpoint -> {OUT}")

@@ -33,17 +33,25 @@ def load_config() -> dict:
 
 
 def build_rule_engine(config: dict) -> RuleBasedEngine:
-    gesture_map = {name: spec["action"] for name, spec in config.get("gestures", {}).items()}
+    gestures = config.get("gestures") or {}
+    gesture_map = {name: spec["action"] for name, spec in gestures.items()}
+    gesture_params = {
+        name: spec["parameters"] for name, spec in gestures.items() if spec.get("parameters")
+    }
     keyboard_map = {key: spec["action"] for key, spec in config.get("keyboard", {}).items()}
-    return RuleBasedEngine(gesture_map=gesture_map, keyboard_map=keyboard_map)
+    return RuleBasedEngine(
+        gesture_map=gesture_map, keyboard_map=keyboard_map, gesture_params=gesture_params
+    )
 
 
 def build_engine(config: dict, use_laya: bool):
     """Rules by default. With Laya: voice -> Laya, gesture/keyboard -> rules,
     and rules also back up any voice Laya declines."""
+    from controller.decision.chaining import SequencingEngine
+
     rules = build_rule_engine(config)
     if not use_laya:
-        return rules
+        return SequencingEngine(rules)
 
     import os
 
@@ -83,7 +91,7 @@ def build_engine(config: dict, use_laya: bool):
     engines = [web, rules, laya]
     if gemini is not None:
         engines.append(gemini)
-    return CompositeEngine(engines)
+    return SequencingEngine(CompositeEngine(engines))
 
 
 class DryRunController(OSController):
@@ -106,8 +114,12 @@ def main() -> None:
         "voice = ElevenLabs Scribe push-to-talk; always-on = wake-word listening",
     )
     parser.add_argument(
-        "--wake-word", default="Orcus",
-        help="wake phrase for always-on voice mode (default: Orcus)",
+        "--wake-word", default="omega",
+        help="wake phrase for always-on voice mode (default: omega)",
+    )
+    parser.add_argument(
+        "--always-active", action="store_true",
+        help="skip the wake word: every transcribed phrase is a command (noisier)",
     )
     parser.add_argument(
         "--engine", choices=["rules", "laya"], default="rules",
@@ -144,10 +156,16 @@ def main() -> None:
     elif args.input == "always-on":
         from controller.inputs.voice import AlwaysOnVoiceInput, WhisperRecognizer
 
-        print(f"Always-on voice mode. Say '{args.wake_word} <command>'. Press Ctrl+C to quit.\n")
+        if args.always_active:
+            print("Always-on voice mode (no wake word; every phrase is a command). "
+                  "Press Ctrl+C to quit.\n")
+        else:
+            print(f"Always-on voice mode. Say '{args.wake_word} <command>'. "
+                  "Press Ctrl+C to quit.\n")
         source = AlwaysOnVoiceInput(
             WhisperRecognizer(),
             wake_phrases=(args.wake_word,),
+            always_active=args.always_active,
             on_status=lambda message: print(f"   {message}", flush=True),
         )
     else:

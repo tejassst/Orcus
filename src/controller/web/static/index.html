@@ -40,6 +40,9 @@
       <button type="button" class="btn-ghost" id="openMappings" aria-haspopup="dialog" aria-controls="mappingsModal">
         Gesture mappings
       </button>
+      <button type="button" class="btn-ghost" id="openSites" aria-haspopup="dialog" aria-controls="sitesModal">
+        Sites
+      </button>
       <button type="button" class="btn-ghost" id="openSetup" aria-haspopup="dialog" aria-controls="setupModal">
         Setup
       </button>
@@ -183,6 +186,29 @@
     </div>
   </div>
 
+  <!-- Sites modal: spoken name -> URL entries used for voice navigation -->
+  <div class="modal-backdrop" id="sitesModal" hidden>
+    <div class="modal panel mappings-modal" role="dialog" aria-modal="true" aria-labelledby="sitesTitle">
+      <div class="modal-head">
+        <div>
+          <div class="panel-label"><span class="tick"></span>Voice navigation</div>
+          <h2 id="sitesTitle">Saved sites</h2>
+          <p class="modal-sub">Say “go to &lt;name&gt;” to open these. Add your own; built-ins can’t be removed.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeSites" aria-label="Close sites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form class="site-add" id="siteAddForm">
+        <input type="text" id="siteName" class="search mono" placeholder="name (e.g. youtube)" aria-label="Site name" autocomplete="off" />
+        <input type="text" id="siteUrl" class="search mono" placeholder="url (e.g. youtube.com)" aria-label="Site URL" autocomplete="off" />
+        <button type="submit" class="btn-primary" id="addSite">Add</button>
+      </form>
+      <div class="mapping-status mono" id="siteStatus" aria-live="polite"></div>
+      <div class="mapping-list" id="siteList"><p class="muted mono">loading sites…</p></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="confirmModal" hidden>
     <div class="modal panel confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div class="panel-label"><span class="tick"></span>Confirmation required</div>
@@ -220,5 +246,6 @@
   <script src="/static/pause.js"></script>
   <script src="/static/actions.js"></script>
   <script src="/static/mappings.js"></script>
+  <script src="/static/sites.js"></script>
 </body>
 </html>

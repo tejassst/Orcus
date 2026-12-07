@@ -16,7 +16,7 @@ from typing import Callable
 
 from pydantic import BaseModel, ValidationError
 
-from controller.actions.registry import ActionSpec, get_action
+from controller.actions.registry import DEFAULT_MIN_CONFIDENCE, ActionSpec, get_action
 from controller.decision.schemas import Intent
 
 # Called for destructive actions. Returns True to permit. Default denies, so a
@@ -36,6 +36,13 @@ class PolicyDecision(BaseModel):
     normalized_parameters: dict = {}
 
 
+def action_threshold(spec: ActionSpec, global_min: float | None) -> float:
+    """Confidence an intent for `spec` must reach: the global gate, raised (never
+    lowered) by the action's own bar."""
+    base = DEFAULT_MIN_CONFIDENCE if global_min is None else global_min
+    return max(base, spec.min_confidence or 0.0)
+
+
 class PolicyEngine:
     def __init__(
         self,
@@ -46,8 +53,8 @@ class PolicyEngine:
     ):
         self.platform = platform
         self.confirm = confirm or _deny
-        # Global confidence threshold from config; overrides each action's
-        # registry default when set. None -> fall back to the per-action value.
+        # Global confidence gate from config. None -> DEFAULT_MIN_CONFIDENCE.
+        # Per-action bars (registry) and per-gesture overrides only raise it.
         self.min_confidence = min_confidence
         self.confidence_overrides = confidence_overrides or {}
 
@@ -61,7 +68,7 @@ class PolicyEngine:
         except ValidationError as e:
             return PolicyDecision(allowed=False, reason=f"invalid parameters: {e.errors()}")
 
-        threshold = spec.min_confidence if self.min_confidence is None else self.min_confidence
+        threshold = action_threshold(spec, self.min_confidence)
         if source_name in self.confidence_overrides:
             threshold = max(threshold, self.confidence_overrides[source_name])
         if intent.confidence < threshold:

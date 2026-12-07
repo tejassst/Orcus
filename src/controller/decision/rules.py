@@ -22,13 +22,23 @@ from controller.decision.schemas import (
 
 
 class RuleBasedEngine(DecisionEngine):
-    def __init__(self, gesture_map: dict[str, str], keyboard_map: dict[str, str]):
-        # name/key -> action, sourced from config.
+    def __init__(
+        self,
+        gesture_map: dict[str, str],
+        keyboard_map: dict[str, str],
+        gesture_params: dict[str, dict] | None = None,
+    ):
+        # name/key -> action, sourced from config. A gesture can't say "which
+        # workspace", so its fixed parameters come from config too.
         self.gesture_map = gesture_map
         self.keyboard_map = keyboard_map
+        self.gesture_params = gesture_params or {}
 
-    def update_gesture_map(self, gesture_map: dict[str, str]) -> None:
+    def update_gesture_map(
+        self, gesture_map: dict[str, str], gesture_params: dict[str, dict] | None = None
+    ) -> None:
         self.gesture_map = dict(gesture_map)
+        self.gesture_params = dict(gesture_params or {})
 
     def decide(self, event: Event) -> Intent | None:
         if isinstance(event, GestureEvent):
@@ -44,7 +54,11 @@ class RuleBasedEngine(DecisionEngine):
         if action is None:
             return None
         # A gesture carries its own recognition confidence.
-        return Intent(action=action, confidence=event.confidence)
+        return Intent(
+            action=action,
+            parameters=dict(self.gesture_params.get(event.name, {})),
+            confidence=event.confidence,
+        )
 
     def _from_keyboard(self, event: KeyboardEvent) -> Intent | None:
         action = self.keyboard_map.get(event.key)
@@ -85,6 +99,8 @@ class RuleBasedEngine(DecisionEngine):
             (r"\b(next workspace)\b", "next_workspace"),
             (r"\b(previous workspace)\b", "previous_workspace"),
             (r"\b(lock screen|lock the screen|lock)\b", "lock_screen"),
+            # Tab-specific close must precede the generic close -> close_app.
+            (r"\b(close|kill)\s+(?:the\s+|this\s+|current\s+)?tab\b", "close_tab"),
             (r"\b(close|quit|kill)\b", "close_app"),
             (r"\b(focus)\b", "focus_window"),
             (r"\bmove\b", "move_window"),

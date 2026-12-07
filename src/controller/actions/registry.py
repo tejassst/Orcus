@@ -33,7 +33,10 @@ class NoParams(ActionParams):
 
 
 class OpenAppParams(ActionParams):
-    application: str = Field(min_length=1)
+    # A spoken app name, never a command line: letters, digits, spaces and a
+    # few name characters only. The adapter resolves it to an installed app.
+    application: str = Field(min_length=1, max_length=64,
+                             pattern=r"^[A-Za-z0-9][A-Za-z0-9 .+_-]*$")
 
 
 class SwitchWorkspaceParams(ActionParams):
@@ -61,16 +64,21 @@ class OpenUrlParams(ActionParams):
     url: str = Field(min_length=1)
 
 
+# Used when config sets no global min_confidence. Fine-tuned Laya abstains
+# ("none") on unrelated speech, so that, not this threshold, is the main
+# garbage filter.
+DEFAULT_MIN_CONFIDENCE = 0.65
+
+
 @dataclass(frozen=True)
 class ActionSpec:
     name: str
     description: str
     param_model: type[ActionParams] = NoParams
-    # Fine-tuned Laya abstains ("none") on unrelated speech, so that — not this
-    # threshold — is the main garbage filter. Set strict: only high-confidence
-    # commands execute. Some conversational phrasings (~0.57) get denied until
-    # the model is retrained with more varied examples.
-    min_confidence: float = 0.65
+    # Extra confidence bar for this action, on top of the global gate. None
+    # means "the global gate is enough". The global gate (config min_confidence,
+    # else DEFAULT_MIN_CONFIDENCE) can never lower an action's own bar.
+    min_confidence: float | None = None
     supported_platforms: frozenset[str] = ALL_PLATFORMS
     destructive: bool = False
 
@@ -85,7 +93,8 @@ REGISTRY: dict[str, ActionSpec] = {
     a.name: a
     for a in [
         _spec("open_app", "Launch an application", param_model=OpenAppParams),
-        _spec("close_app", "Close the focused application"),
+        _spec("close_app", "Close the focused application or window"),
+        _spec("close_tab", "Close the current browser tab"),
         _spec("focus_window", "Focus a window"),
         _spec("move_window", "Move the focused window", param_model=MoveWindowParams),
         _spec("resize_window", "Resize the focused window", param_model=ResizeWindowParams),
@@ -99,7 +108,7 @@ REGISTRY: dict[str, ActionSpec] = {
         _spec("volume_up", "Raise the volume", param_model=VolumeParams),
         _spec("volume_down", "Lower the volume", param_model=VolumeParams),
         _spec("mute", "Toggle mute"),
-        _spec("lock_screen", "Lock the screen", destructive=True),
+        _spec("lock_screen", "Lock the screen", destructive=True, min_confidence=0.80),
         # Web skills — handled by WebCommandEngine (regex), NOT Laya. Kept out of
         # Laya's choice set (see LAYA_TRAINED_ACTIONS) so its calibration on the
         # original 15 is untouched.
@@ -108,10 +117,10 @@ REGISTRY: dict[str, ActionSpec] = {
     ]
 }
 
-# The 15 actions Laya was fine-tuned on. Laya's choice question uses exactly this
+# The actions Laya is fine-tuned on. Laya's choice question uses exactly this
 # set; new registry actions (web_search, open_url, …) are handled by other engines.
 LAYA_TRAINED_ACTIONS = [
-    "open_app", "close_app", "focus_window", "move_window", "resize_window",
+    "open_app", "close_app", "close_tab", "focus_window", "move_window", "resize_window",
     "switch_workspace", "next_workspace", "previous_workspace", "play_pause",
     "next_track", "previous_track", "volume_up", "volume_down", "mute", "lock_screen",
 ]

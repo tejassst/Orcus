@@ -1,0 +1,14 @@
+{
+  "id": "session-1795900521318",
+  "startedAt": "2026-11-28T21:15:21.318Z",
+  "cwd": "/home/tejast/Documents/Projects/Orcus",
+  "context": {},
+  "metrics": {
+    "edits": 0,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  },
+  "endedAt": "2026-11-28T21:15:23.774Z",
+  "duration": 2456
+}

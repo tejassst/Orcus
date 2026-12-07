@@ -39,7 +39,7 @@ class WebCommandEngine(DecisionEngine):
         if _DOMAIN.match(target):
             return _normalize_url(target)
         if self.sites is not None:
-            url = self.sites.get(target) or self.sites.get(target.split()[-1])
+            url = self.sites.match(target)
             if url:
                 return url
         if allow_resolver and self.resolver is not None:

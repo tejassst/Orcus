@@ -57,3 +57,34 @@ def test_unmapped_voice_returns_none():
 
 def test_unmapped_gesture_returns_none():
     assert engine().decide(GestureEvent(name="wiggle", confidence=0.99)) is None
+
+
+def test_gesture_carries_configured_parameters():
+    rules = RuleBasedEngine(
+        gesture_map={"one_finger": "switch_workspace"}, keyboard_map={},
+        gesture_params={"one_finger": {"workspace": 1}},
+    )
+    intent = rules.decide(GestureEvent(name="one_finger", confidence=0.9))
+    assert intent.action == "switch_workspace"
+    assert intent.parameters == {"workspace": 1}
+
+
+def test_config_gesture_mappings_pass_policy():
+    # Every gesture in the shipped config must produce an intent the policy
+    # accepts parameter-wise (a missing required param means it never works).
+    from controller.main import build_rule_engine, load_config
+    from controller.policy.validator import PolicyEngine
+
+    rules = build_rule_engine(load_config())
+    policy = PolicyEngine(platform="linux", confirm=lambda i, s: True)
+    for name in rules.gesture_map:
+        decision = policy.evaluate(rules.decide(GestureEvent(name=name, confidence=1.0)))
+        assert decision.allowed, f"{name}: {decision.reason}"
+
+
+def test_voice_open_app_keeps_multiword_names():
+    from controller.decision.params import extract_app
+
+    assert extract_app("open vs code") == "code"
+    assert extract_app("launch google chrome") == "google chrome"
+    assert extract_app("open firefox now") == "firefox"

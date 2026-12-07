@@ -95,3 +95,14 @@ def test_always_on_ignores_unrelated_after_activation_timeout(monkeypatch):
     )
     event = next(source.events())
     assert event.text == "volume down"
+
+
+def test_always_active_skips_wake_phrase():
+    # No wake word: the first transcribed phrase is a command.
+    source = AlwaysOnVoiceInput(
+        ChunkRecognizer(["volume up", "volume down"]),
+        always_active=True,
+        chunk_seconds=0.01,
+    )
+    event = next(source.events())
+    assert event.text == "volume up"

@@ -24,7 +24,8 @@ gesture_confidence:
   four_fingers: 0.75
 
 # Gesture name -> action. The gesture recognizer stays generic; only this map
-# ties a gesture to meaning.
+# ties a gesture to meaning. Actions that need parameters (e.g. which workspace)
+# take them from an optional `parameters` block.
 gestures:
   swipe_left:
     action: previous_workspace
@@ -36,6 +37,12 @@ gestures:
     action: volume_down
   zero:
     action: lock_screen
+  one_finger:
+    action: switch_workspace
+    parameters:
+      workspace: 1
+  fist:
+    action: mute
   thumbs_up:
     action: volume_up
   thumbs_down:

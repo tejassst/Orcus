@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": 1795904603501,
+  "nodeCount": 4,
+  "contentFingerprint": "d129bffb_611a3c24_227",
+  "nodes": {
+    "mem-MEMORY----running-the-web-app--runnin-0": {
+      "id": "mem-MEMORY----running-the-web-app--runnin-0",
+      "category": "core",
+      "confidence": 0.5,
+      "accessCount": 0,
+      "createdAt": 1794169187455
+    },
+    "mem-laya-is-classification-model-----0": {
+      "id": "mem-laya-is-classification-model-----0",
+      "category": "laya-is-classification-model",
+      "confidence": 0.5,
+      "accessCount": 0,
+      "createdAt": 1794169187455
+    },
+    "mem-running-the-web-app-----0": {
+      "id": "mem-running-the-web-app-----0",
+      "category": "running-the-web-app",
+      "confidence": 0.5,
+      "accessCount": 0,
+      "createdAt": 1794169187455
+    },
+    "insight-1794260085354-vxcl": {
+      "id": "insight-1794260085354-vxcl",
+      "category": "insights",
+      "confidence": 0.5,
+      "accessCount": 0,
+      "createdAt": 1794260085354
+    }
+  },
+  "edges": [],
+  "pageRanks": {
+    "mem-MEMORY----running-the-web-app--runnin-0": 0.25,
+    "mem-laya-is-classification-model-----0": 0.25,
+    "mem-running-the-web-app-----0": 0.25,
+    "insight-1794260085354-vxcl": 0.25
+  }
+}

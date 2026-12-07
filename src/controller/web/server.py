@@ -27,7 +27,7 @@ from pydantic import BaseModel
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from controller.audit.log import AuditLog
+from controller.audit.log import AuditLog, default_audit_path
 from controller.decision.schemas import VoiceEvent
 from controller.os.base import ExecutionResult, OSController
 from controller.pipeline import Pipeline
@@ -59,6 +59,11 @@ class ConfirmationRequest(BaseModel):
 
 class SpeakRequest(BaseModel):
     text: str
+
+
+class AddSiteRequest(BaseModel):
+    name: str
+    url: str
 
 
 class _DryRun(OSController):
@@ -274,6 +279,7 @@ async def setup_status() -> dict:
         "camera_index": (config.get("gesture_settings") or {}).get("camera_index", 0),
         "gesture_settings": config.get("gesture_settings") or {},
         "wake_word": os.environ.get("ORCUS_WAKE_WORD", "omega"),
+        "always_active": os.environ.get("ORCUS_ALWAYS_ACTIVE") == "1",
         "confirmation_timeout_seconds": config.get("confirmation_timeout_seconds", 30),
         "gemini_configured": bool(os.environ.get("GEMINI_API_KEY")),
         "tts_enabled": os.environ.get("ORCUS_TTS", "1") != "0",
@@ -336,6 +342,7 @@ async def actions() -> dict:
     what the policy layer actually allows."""
     from controller.actions.registry import REGISTRY
     from controller.main import load_config
+    from controller.policy.validator import action_threshold
 
     config = load_config()
     threshold = config.get("min_confidence")  # global override, may be None
@@ -355,7 +362,7 @@ async def actions() -> dict:
         items.append({
             "name": spec.name,
             "description": spec.description,
-            "min_confidence": threshold if threshold is not None else spec.min_confidence,
+            "min_confidence": action_threshold(spec, threshold),
             "destructive": spec.destructive,
             "platforms": sorted(spec.supported_platforms),
             "parameters": [{"name": n, **{k: v for k, v in p.items() if k in keep}}
@@ -373,9 +380,10 @@ async def gesture_mappings() -> dict:
     from controller.main import load_config
 
     config = load_config()
+    gestures = config.get("gestures") or {}
     current = {
         name: spec.get("action")
-        for name, spec in (config.get("gestures") or {}).items()
+        for name, spec in gestures.items()
         if name != "open_palm"
     }
     names = list(dict.fromkeys([
@@ -384,7 +392,11 @@ async def gesture_mappings() -> dict:
         *current.keys(),
     ]))
     return {
-        "mappings": [{"gesture": name, "action": current.get(name)} for name in names],
+        "mappings": [
+            {"gesture": name, "action": current.get(name),
+             "parameters": (gestures.get(name) or {}).get("parameters") or {}}
+            for name in names
+        ],
         "actions": [
             {"name": spec.name, "description": spec.description}
             for spec in REGISTRY.values()
@@ -413,11 +425,30 @@ async def update_gesture_mappings(request: GestureMappingRequest) -> dict:
         return {"ok": False, "error": f"unknown actions: {sorted(invalid_actions)}"}
 
     config = load_config()
-    mappings = {
-        gesture: {"action": action}
-        for gesture, action in request.mappings.items()
-        if action
-    }
+    # The dashboard only picks actions; keep any configured parameters for a
+    # gesture whose action didn't change.
+    existing = config.get("gestures") or {}
+    mappings: dict[str, dict] = {}
+    missing_params: list[str] = []
+    for gesture, action in request.mappings.items():
+        if not action:
+            continue
+        mapping: dict = {"action": action}
+        previous = existing.get(gesture) or {}
+        if previous.get("action") == action and previous.get("parameters"):
+            mapping["parameters"] = previous["parameters"]
+        # A gesture can't supply parameters itself, so an action that requires
+        # them would be denied on every use.
+        required = REGISTRY[action].param_model.model_json_schema().get("required", [])
+        if required and not mapping.get("parameters"):
+            missing_params.append(f"{gesture} -> {action} (needs {', '.join(required)})")
+        mappings[gesture] = mapping
+    if missing_params:
+        return {
+            "ok": False,
+            "error": "these actions need parameters set in config.yaml: "
+            + "; ".join(missing_params),
+        }
     config["gestures"] = mappings
     import yaml
 
@@ -450,21 +481,92 @@ async def update_gesture_mappings(request: GestureMappingRequest) -> dict:
 
     pipeline = _voice_pipeline
     if pipeline is not None:
-        from controller.decision.composite import CompositeEngine
         from controller.decision.rules import RuleBasedEngine
 
-        engines = (
-            pipeline.engine.engines
-            if isinstance(pipeline.engine, CompositeEngine)
-            else [pipeline.engine]
-        )
-        for engine in engines:
+        for engine in _leaf_engines(pipeline.engine):
             if isinstance(engine, RuleBasedEngine):
-                engine.update_gesture_map({
-                    gesture: action for gesture, action in request.mappings.items() if action
-                })
+                engine.update_gesture_map(
+                    {gesture: spec["action"] for gesture, spec in mappings.items()},
+                    {gesture: spec["parameters"] for gesture, spec in mappings.items()
+                     if spec.get("parameters")},
+                )
                 break
     return {"ok": True, "mappings": config["gestures"]}
+
+
+def _leaf_engines(root) -> list:
+    """Flatten a possibly-wrapped engine into its leaves. The runtime engine is
+    SequencingEngine(CompositeEngine([...])); unwrap both so callers can find a
+    specific engine (WebCommandEngine, RuleBasedEngine, …)."""
+    from controller.decision.chaining import SequencingEngine
+    from controller.decision.composite import CompositeEngine
+
+    if root is None:
+        return []
+    if isinstance(root, SequencingEngine):
+        return _leaf_engines(root.inner)
+    if isinstance(root, CompositeEngine):
+        return [leaf for engine in root.engines for leaf in _leaf_engines(engine)]
+    return [root]
+
+
+def _live_site_store():
+    """The SiteStore used by the running voice pipeline, so edits take effect
+    without a restart. None if the pipeline isn't built yet."""
+    from controller.decision.web_commands import WebCommandEngine
+
+    pipeline = _voice_pipeline
+    if pipeline is None:
+        return None
+    for engine in _leaf_engines(pipeline.engine):
+        if isinstance(engine, WebCommandEngine) and engine.sites is not None:
+            return engine.sites
+    return None
+
+
+@app.get("/api/sites")
+async def list_sites() -> dict:
+    """Known spoken-name -> URL entries for the Sites modal. Flags which are
+    built-in defaults (not deletable) vs. custom (user- or Gemini-added)."""
+    from controller.sites import DEFAULT_SITES, SiteStore
+
+    store = _live_site_store() or SiteStore()
+    return {
+        "sites": [
+            {"name": name, "url": store.sites[name], "custom": name not in DEFAULT_SITES}
+            for name in store.names()
+        ]
+    }
+
+
+@app.post("/api/sites")
+async def add_site(request: AddSiteRequest) -> dict:
+    from controller.decision.web_commands import _normalize_url
+    from controller.sites import SiteStore
+
+    name = request.name.strip().lower()
+    url = request.url.strip()
+    if not name:
+        return {"ok": False, "error": "name is required"}
+    if not url:
+        return {"ok": False, "error": "url is required"}
+    url = _normalize_url(url)
+
+    # Prefer the live store (adds in memory AND persists) so navigation works
+    # immediately; fall back to a fresh store when the pipeline isn't up yet.
+    (_live_site_store() or SiteStore()).add(name, url)
+    return {"ok": True, "name": name, "url": url}
+
+
+@app.delete("/api/sites/{name}")
+async def delete_site(name: str) -> dict:
+    from controller.sites import DEFAULT_SITES, SiteStore
+
+    key = name.strip().lower()
+    if key in DEFAULT_SITES:
+        return {"ok": False, "error": "built-in sites can't be removed"}
+    removed = (_live_site_store() or SiteStore()).remove(key)
+    return {"ok": removed, "error": None if removed else "not found"}
 
 
 @app.post("/api/confirm")
@@ -537,7 +639,8 @@ def _get_voice_pipeline() -> Pipeline:
                 min_confidence=config.get("min_confidence"),
                 confidence_overrides=config.get("gesture_confidence"),
             ),
-            controller, AuditLog(stream=None), observer=_voice_observer,
+            controller, AuditLog(path=default_audit_path(), stream=None),
+            observer=_voice_observer,
         )
         _voice_pipeline.confirmation_timeout_seconds = float(
             config.get("confirmation_timeout_seconds", 30.0)
@@ -647,7 +750,8 @@ def _always_on_worker(loop: asyncio.AbstractEventLoop) -> None:
         try:
             source = AlwaysOnVoiceInput(
                 _get_recognizer(),
-                wake_phrases=(os.environ.get("ORCUS_WAKE_WORD", "computer"),),
+                wake_phrases=(os.environ.get("ORCUS_WAKE_WORD", "omega"),),
+                always_active=os.environ.get("ORCUS_ALWAYS_ACTIVE") == "1",
                 on_status=lambda message: print(f"voice: {message}", flush=True),
             )
             _always_on_source = source
@@ -671,7 +775,8 @@ def _always_on_worker(loop: asyncio.AbstractEventLoop) -> None:
 @app.get("/api/voice/always-on")
 async def always_on_status() -> dict:
     return {"active": _always_on_thread is not None and _always_on_thread.is_alive(),
-            "wake_word": os.environ.get("ORCUS_WAKE_WORD", "computer"),
+            "wake_word": os.environ.get("ORCUS_WAKE_WORD", "omega"),
+            "always_active": os.environ.get("ORCUS_ALWAYS_ACTIVE") == "1",
             "error": _always_on_error}
 
 

@@ -80,3 +80,29 @@ def test_destructive_allowed_when_confirmed():
         Intent(action="lock_screen", confidence=0.99)
     )
     assert d.allowed
+
+
+def test_open_app_rejects_shell_syntax():
+    # A model (e.g. Gemini) can put anything in parameters; the policy must stop
+    # command-line syntax before it reaches an adapter.
+    for bad in ("kitty; rm -rf ~", "$(reboot)", "firefox && curl x | sh", "a" * 65):
+        d = linux_policy().evaluate(
+            Intent(action="open_app", parameters={"application": bad}, confidence=0.99)
+        )
+        assert not d.allowed
+        assert "invalid parameters" in d.reason
+    ok = linux_policy().evaluate(
+        Intent(action="open_app", parameters={"application": "visual studio code"},
+               confidence=0.99)
+    )
+    assert ok.allowed
+
+
+def test_global_threshold_cannot_lower_an_actions_own_bar():
+    # lock_screen carries its own 0.80 bar; a lenient global gate keeps it.
+    policy = PolicyEngine(platform="linux", confirm=lambda i, s: True, min_confidence=0.5)
+    assert not policy.evaluate(Intent(action="lock_screen", confidence=0.6)).allowed
+    assert policy.evaluate(Intent(action="lock_screen", confidence=0.85)).allowed
+    # A strict global gate still raises it.
+    strict = PolicyEngine(platform="linux", confirm=lambda i, s: True, min_confidence=0.9)
+    assert not strict.evaluate(Intent(action="lock_screen", confidence=0.85)).allowed
